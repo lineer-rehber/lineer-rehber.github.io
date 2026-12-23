@@ -10,7 +10,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
     prompt: String.raw`$$A = \begin{bmatrix} -2 & 7 & 4 \\ 0 & 6 & -3 \\ 0 & 0 & 1 \end{bmatrix}$$ matrisinin izi $\operatorname{iz}(A)$ kaçtır?`,
     options: ['$5$', '$9$', '$11$', '$-12$'],
     correctIndex: 0,
-    explanation: String.raw`İz, esas köşegen elemanlarının toplamıdır: $\operatorname{iz}(A) = (-2) + 6 + 1 = 5$.`,
+    explanation: String.raw`Bir kare matrisin **izi**, esas köşegen üzerindeki elemanların toplamıdır: $\operatorname{iz}(A) = a_{11} + a_{22} + a_{33}$. Burada köşegen elemanları $-2, 6, 1$ olduğundan $\operatorname{iz}(A) = (-2) + 6 + 1 = 5$ bulunur. Köşegen üstündeki $7, 4, -3$ elemanları hesaba katılmaz ve $-12$ sayısı toplam değil çarpım (determinant) verir.`,
   },
   {
     id: 'qz-ch1-02',
@@ -25,7 +25,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       'Determinantı daima $1$’dir.',
     ],
     correctIndex: 1,
-    explanation: String.raw`$A^T = -A$ koşulu $i = j$ için $a_{ii} = -a_{ii} \implies 2a_{ii} = 0 \implies a_{ii} = 0$ sonucunu verir.`,
+    explanation: String.raw`Transpoz tanımına göre $(A^T)_{ij} = a_{ji}$ olduğundan, **ters simetrik** $A^T = -A$ koşulu her $i, j$ için $a_{ji} = -a_{ij}$ anlamına gelir. Esas köşegende $i = j$ alındığında $a_{ii} = -a_{ii}$, yani $2a_{ii} = 0$ elde edilir ve buradan her $a_{ii} = 0$ bulunur. Köşegen dışı elemanlar yalnızca zıt işaretli olmak zorundadır; hepsinin negatif olması ya da determinantın $1$ olması gerekmez.`,
   },
   {
     id: 'qz-ch1-03',
@@ -35,7 +35,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
     prompt: '$A$, $3 \\times 5$ ve $B$, $5 \\times 2$ tipinde iki matris olduğuna göre $(AB)^T$ matrisinin mertebesi nedir?',
     options: ['$3 \\times 2$', '$5 \\times 5$', '$2 \\times 3$', 'Çarpım tanımsızdır'],
     correctIndex: 2,
-    explanation: '$AB$ çarpımı $3 \\times 2$ mertebesindedir. Transpozu alındığında satır ve sütun yer değiştirerek $2 \\times 3$ olur.',
+    explanation: String.raw`İki matrisin çarpılabilmesi için ilk matrisin sütun sayısı ile ikincinin satır sayısı eşit olmalıdır; $(m \times p)(p \times n)$ çarpımı $m \times n$ tipinde olur. Burada $A$ ($3 \times 5$) ve $B$ ($5 \times 2$) için iç boyutlar $5 = 5$ olduğundan $AB$ tanımlıdır ve mertebesi $3 \times 2$’dir. Transpoz almak satır ile sütunu yer değiştirdiğinden $(AB)^T$ matrisi $2 \times 3$ olur ($3 \times 2$ seçeneği transpozu unutur, $5 \times 5$ ise dış boyutlar yerine iç boyutları alır).`,
   },
   {
     id: 'qz-ch1-04',
@@ -45,7 +45,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
     prompt: '$A$ ve $B$ terslenebilir $n \\times n$ matrisler ise $(AB)^{-1}$ aşağıdakilerden hangisine eşittir?',
     options: ['$A^{-1}B^{-1}$', '$B^{-1}A^{-1}$', '$(BA)^{-1}$', '$A^T B^T$'],
     correctIndex: 1,
-    explanation: String.raw`Doğrulama: $(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = A I_n A^{-1} = I_n$. Çarpımın tersi alınırken sıra tersine döner.`,
+    explanation: String.raw`Bir $X$ matrisinin $AB$ çarpımının tersi olması için $(AB)X = I_n$ ve $X(AB) = I_n$ eşitlikleri sağlanmalıdır ("çorap-ayakkabı" kuralı). $X = B^{-1}A^{-1}$ yazılırsa $(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = A I_n A^{-1} = A A^{-1} = I_n$ ve ters yönde $(B^{-1}A^{-1})(AB) = B^{-1}(A^{-1}A)B = I_n$ elde edilir. Matris çarpımı genel olarak değişmeli olmadığından $A^{-1}B^{-1}$ ifadesinde ortadaki $B$ ile $A^{-1}$ birbirini sadeleştiremez.`,
   },
   {
     id: 'qz-ch1-05',
@@ -60,7 +60,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       'Alt blokların terslenebilir olması',
     ],
     correctIndex: 2,
-    explanation: 'Blok matrislerde toplama karşılıklı bloklar arasında yapıldığından $A_{ij}$ ve $B_{ij}$ blokları aynı mertebede olmalıdır.',
+    explanation: String.raw`Blok matrislerde toplama işlemi karşılıklı alt bloklar arasında yapılır: $(A + B)_{ij} = A_{ij} + B_{ij}$. İki matrisin toplanabilmesi için satır ve sütun sayılarının eşit olması gerektiğinden, her karşılıklı $A_{ij}$ ve $B_{ij}$ bloğu aynı mertebede olmalıdır (yani bölme çizgileri iki matriste de aynı konumda olmalıdır). Toplama için matrislerin ya da blokların kare, köşegen veya terslenebilir olması şart değildir.`,
   },
   {
     id: 'qz-ch1-06',
@@ -75,7 +75,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       '$(3, -4)$',
     ],
     correctIndex: 0,
-    explanation: String.raw`$\|\mathbf{u}\| = \sqrt{36 + 64} = 10$. Aynı yöndeki birim vektör $\frac{1}{10}(6, -8) = \left(\frac{3}{5}, -\frac{4}{5}\right)$ olur.`,
+    explanation: String.raw`Sıfırdan farklı bir $\mathbf{u}$ vektörüyle aynı yöndeki birim vektör $\hat{\mathbf{u}} = \frac{\mathbf{u}}{\|\mathbf{u}\|}$ formülüyle bulunur; burada Öklid normu $\|\mathbf{u}\| = \sqrt{u_1^2 + u_2^2}$’dir. $\mathbf{u} = (6, -8)$ için $\|\mathbf{u}\| = \sqrt{6^2 + (-8)^2} = \sqrt{36 + 64} = \sqrt{100} = 10$ olur ve buradan $\frac{1}{10}(6, -8) = \left(\frac{6}{10}, -\frac{8}{10}\right) = \left(\frac{3}{5}, -\frac{4}{5}\right)$ elde edilir. $\left(-\frac{3}{5}, \frac{4}{5}\right)$ zıt yönlüdür, $\frac{6}{14}$ Öklid normu yerine $|6|+|-8|=14$ alır ve $(3, -4)$ vektörünün normu $5$ olduğundan birim değildir.`,
   },
 
   // --- Bölüm 2: Lineer Cebirsel Denklem Sistemleri (6 soru) ---
@@ -92,7 +92,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       '$\\frac{2}{x} + y = 1$',
     ],
     correctIndex: 2,
-    explanation: String.raw`$\sqrt{3}$ ve $\pi$ sabit reel sayılardır; bilinmeyenlerin üssü $1$’dir ve birbirleriyle çarpılmamışlardır.`,
+    explanation: String.raw`Bir **lineer denklem** $a_1 x_1 + a_2 x_2 + \dots + a_n x_n = b$ biçimindedir: katsayılar sabit reel sayılardır, her bilinmeyenin üssü $1$’dir ve bilinmeyenler birbiriyle çarpılmaz. $\sqrt{3}\,x - \pi y + z = 7$ denkleminde $\sqrt{3}$ ve $\pi$ yalnızca sabit reel katsayılar olduğundan tüm koşullar sağlanır. Diğer seçeneklerde sırasıyla $x^2$ (üs $2$), $xy$ (değişken çarpımı) ve $\frac{2}{x} = 2x^{-1}$ (üs $-1$) lineerliği bozar.`,
   },
   {
     id: 'qz-ch2-02',
@@ -107,7 +107,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       'Bir satırı $\\frac{1}{5}$ ile çarpmak',
     ],
     correctIndex: 1,
-    explanation: 'Bir satırı $0$ ile çarpmak geri alınamaz ve bilgi kaybına yol açar; skaler çarpan sıfırdan farklı olmalıdır.',
+    explanation: String.raw`Üç **elementer satır işlemi** şunlardır: (1) iki satırı yer değiştirmek, (2) bir satırı **sıfırdan farklı** bir sabit $c \ne 0$ ile çarpmak ve (3) bir satırın katını başka bir satıra eklemek. Bu işlemlerin hepsi geri alınabilir olduğu için sistemin çözüm kümesini değiştirmez. Bir satırı $0$ ile çarpmak o denklemi tamamen siler, geri alınamaz ve bilgi kaybına yol açar; oysa $\frac{1}{5}$ sıfırdan farklı olduğundan geçerlidir.`,
   },
   {
     id: 'qz-ch2-03',
@@ -122,7 +122,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       'Tutarsızdır (çözümü yoktur).',
     ],
     correctIndex: 3,
-    explanation: 'Bu satır $0x + 0y + 0z = 5$, yani $0 = 5$ çelişkisini ifade ettiği için çözüm kümesi boştur.',
+    explanation: String.raw`İlaveli matriste $[a_1\;a_2\;a_3 \mid b]$ biçimindeki bir satır $a_1 x + a_2 y + a_3 z = b$ denklemini temsil eder. Buna göre $[0\;0\;0 \mid 5]$ satırı $0x + 0y + 0z = 5$, yani $0 = 5$ çelişkisini verir. Bu eşitliği sağlayan hiçbir $(x, y, z)$ üçlüsü bulunmadığından sistem **tutarsızdır** ve çözümü yoktur (sonsuz çözüme yol açan satır $0 = 0$ anlamına gelen $[0\;0\;0 \mid 0]$ satırıdır; ikisini karıştırmamak gerekir).`,
   },
   {
     id: 'qz-ch2-04',
@@ -137,7 +137,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       'Tek bir sıfır dışı çözümü vardır.',
     ],
     correctIndex: 2,
-    explanation: 'Homojen sistemlerde bilinmeyen sayısı denklem sayısından fazla ise ($6 > 4$) mutlaka serbest değişken bulunur ve sonsuz çözüm vardır.',
+    explanation: String.raw`Her **homojen** $A\mathbf{x} = \mathbf{0}$ sistemi en azından $\mathbf{x} = \mathbf{0}$ aşikar çözümüne sahip olduğundan daima tutarlıdır. $m$ denklemli ve $n$ bilinmeyenli sistemde en fazla $m$ pivot (öncü) bulunabileceğinden en az $n - m$ serbest değişken vardır; burada $6 - 4 = 2 \ge 1$ serbest değişken kalır. Serbest değişkenler keyfi reel değerler alabildiği için sistemin sonsuz sayıda aşikar olmayan çözümü vardır (bir reel lineer sistemin tek bir sıfır dışı çözümü olamaz).`,
   },
   {
     id: 'qz-ch2-05',
@@ -152,7 +152,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       'Her $\\mathbf{b}$ için $A\\mathbf{x} = \\mathbf{b}$ tek çözümlüdür.',
     ],
     correctIndex: 1,
-    explanation: 'Terslenebilir bir matris için $A\\mathbf{x} = \\mathbf{0}$ homojen sisteminin yalnız aşikar çözümü ($\\mathbf{x} = \\mathbf{0}$) vardır.',
+    explanation: String.raw`$n \times n$ bir $A$ matrisi terslenebilirse satırca $I_n$ matrisine denktir, elementer matrislerin çarpımıdır ve her $\mathbf{b}$ için $A\mathbf{x} = \mathbf{b}$ sisteminin tek çözümü $\mathbf{x} = A^{-1}\mathbf{b}$’dir. Özel olarak $\mathbf{b} = \mathbf{0}$ seçildiğinde $A\mathbf{x} = \mathbf{0}$ sisteminin tek çözümü $\mathbf{x} = A^{-1}\mathbf{0} = \mathbf{0}$ (yalnız aşikar çözüm) olur. Dolayısıyla sonsuz çözüm olduğunu söyleyen ifade yanlıştır; sonsuz çözüm yalnızca $A$ singüler (terslenemeyen) olduğunda mümkündür.`,
   },
   {
     id: 'qz-ch2-06',
@@ -167,7 +167,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       'Önce $A^T\\mathbf{y} = \\mathbf{b}$, sonra $U\\mathbf{x} = \\mathbf{y}$',
     ],
     correctIndex: 1,
-    explanation: '$LU\\mathbf{x} = \\mathbf{b}$ denkleminde $\\mathbf{y} = U\\mathbf{x}$ denilerek önce ileriye yerine koymayla $L\\mathbf{y} = \\mathbf{b}$, ardından geriye yerine koymayla $U\\mathbf{x} = \\mathbf{y}$ çözülür.',
+    explanation: String.raw`$A = LU$ eşitliği $A\mathbf{x} = \mathbf{b}$ sisteminde yerine yazılırsa $L(U\mathbf{x}) = \mathbf{b}$ elde edilir. Ara değişken olarak $\mathbf{y} = U\mathbf{x}$ tanımlandığında sistem iki üçgensel adıma ayrılır: önce alt üçgen $L\mathbf{y} = \mathbf{b}$ sistemi ileriye yerine koyma ile çözülüp $\mathbf{y}$ bulunur, ardından üst üçgen $U\mathbf{x} = \mathbf{y}$ sistemi geriye yerine koyma ile çözülüp $\mathbf{x}$ elde edilir. Çarpma sırası $LU$ olduğundan ($LU \ne UL$) önce $U\mathbf{y} = \mathbf{b}$ çözmek hatalı olur.`,
   },
 
   // --- Bölüm 3: Determinantlar (6 soru) ---
@@ -179,7 +179,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
     prompt: 'Bir kare matriste $a_{32}$ elemanının minörü $M_{32} = -4$ ise kofaktörü $A_{32}$ kaçtır?',
     options: ['$-4$', '$4$', '$-12$', '$12$'],
     correctIndex: 1,
-    explanation: '$A_{32} = (-1)^{3+2} M_{32} = (-1)^5 (-4) = -(-4) = 4$.',
+    explanation: String.raw`$a_{ij}$ elemanının kofaktörü, minörünün işaret çarpanıyla çarpımıdır: $A_{ij} = (-1)^{i+j} M_{ij}$. Burada $i = 3$ ve $j = 2$ olduğundan $i + j = 5$ (tek) ve $(-1)^5 = -1$ olur. Yerine koyulduğunda $A_{32} = (-1)^5 \cdot (-4) = (-1)(-4) = 4$ elde edilir; $-4$ işareti unutur, $\pm 12$ ise gereksiz yere satır indisi $3$ ile çarpar.`,
   },
   {
     id: 'qz-ch3-02',
@@ -189,7 +189,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
     prompt: '$A$, $3 \\times 3$ bir kare matris ve $\\det(A) = 2$ ise $\\det(4A)$ değeri kaçtır?',
     options: ['$8$', '$24$', '$32$', '$128$'],
     correctIndex: 3,
-    explanation: String.raw`$\det(kA) = k^n \det(A)$ kuralına göre $n = 3$ için $\det(4A) = 4^3 \cdot 2 = 64 \cdot 2 = 128$.`,
+    explanation: String.raw`Bir matrisin tek bir satırını $k$ ile çarpmak determinantı $k$ katına çıkarır; $n \times n$ boyutlu $A$ matrisinin tamamı $k$ ile çarpıldığında $n$ satırın hepsi etkilendiğinden $\det(kA) = k^n \det(A)$ kuralı geçerlidir. Burada $k = 4$, $n = 3$ ve $\det(A) = 2$ olduğu için $\det(4A) = 4^3 \cdot 2 = 64 \cdot 2 = 128$ bulunur. $8$ değeri $4^1 \cdot 2$ (tek satır çarpmak), $24$ ise üs almak yerine $n$ ile çarpmak ($3 \cdot 4 \cdot 2$) hatasından gelir.`,
   },
   {
     id: 'qz-ch3-03',
@@ -204,7 +204,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       'Sıfır olur.',
     ],
     correctIndex: 1,
-    explanation: 'İki farklı satırın (veya sütunun) yerini değiştirmek determinantın işaretini tersine çevirir.',
+    explanation: String.raw`Bir kare matriste herhangi iki farklı satırın (veya sütunun) yerini değiştirmek determinantı $-1$ ile çarpar. Burada 1. ve 3. satır yalnızca bir kez yer değiştirdiğinden yeni determinant $(-1)^1 \det(A) = -\det(A)$ olur. İki satırın birbirine eşit olması determinantı $0$ yapar; ancak sadece yer değiştirmek büyüklüğü koruyup işareti tersine çevirir (değişmemesi için satır ekleme işlemi yapılmalı ya da çift sayıda yer değişim olmalıdır).`,
   },
   {
     id: 'qz-ch3-04',
@@ -214,7 +214,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
     prompt: String.raw`$$U = \begin{bmatrix} 3 & -5 & 8 \\ 0 & -2 & 7 \\ 0 & 0 & 4 \end{bmatrix}$$ üst üçgen matrisinin determinantı kaçtır?`,
     options: ['$-24$', '$5$', '$24$', '$0$'],
     correctIndex: 0,
-    explanation: String.raw`Üst üçgen matrisin determinantı köşegen elemanlarının çarpımıdır: $3 \cdot (-2) \cdot 4 = -24$.`,
+    explanation: String.raw`Üst (veya alt) üçgen bir matrisin determinantı, esas köşegen elemanlarının çarpımına eşittir: $\det(U) = u_{11} u_{22} u_{33}$. 1. sütuna göre kofaktör açılımı da bunu doğrular: $\det(U) = 3 \cdot \det\begin{bmatrix} -2 & 7 \\ 0 & 4 \end{bmatrix} = 3 \cdot \big((-2)(4) - 7 \cdot 0\big) = 3 \cdot (-2) \cdot 4 = -24$. Burada $5$ seçeneği çarpım yerine toplamı (izi) verir, $24$ ise $-2$’nin eksi işaretini kaybeder.`,
   },
   {
     id: 'qz-ch3-05',
@@ -224,7 +224,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
     prompt: 'Kofaktör matrisi $C = [A_{ij}]$ olan bir kare matrisin ek matrisi $\\operatorname{adj}(A)$ aşağıdakilerden hangisidir?',
     options: ['$C$', '$-C$', '$C^T$', '$C^{-1}$'],
     correctIndex: 2,
-    explanation: 'Ek (adjoint) matris, kofaktör matrisinin **transpozu** alınarak elde edilir: $\\operatorname{adj}(A) = [A_{ij}]^T$.',
+    explanation: String.raw`Bir kare matrisin **ek (adjoint) matrisi**, kofaktör matrisi $C = [A_{ij}]$’nin **transpozu** olarak tanımlanır: $\operatorname{adj}(A) = C^T = [A_{ij}]^T$, yani $(i, j)$ elemanı $A_{ji}$’dir. Transpoz alındığında $A$’nın $i$. satırı ile $\operatorname{adj}(A)$’nın $i$. sütunu (yani $i$. satırın kofaktörleri) çarpılarak $\sum_k a_{ik} A_{ik} = \det(A)$ elde edilir ve $A\operatorname{adj}(A) = \det(A)\,I_n$ özdeşliği sağlanır. Transpozu unutarak doğrudan $C$ kullanmak bu özdeşliği ve ters matris formülünü bozar.`,
   },
   {
     id: 'qz-ch3-06',
@@ -239,7 +239,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       '$A$’nın köşegen olması',
     ],
     correctIndex: 1,
-    explanation: 'Cramer formülü $x_j = D_j / D$ paydada $D = \\det(A)$ bulundurduğundan $\\det(A) \\ne 0$ olmalıdır.',
+    explanation: String.raw`$n \times n$ boyutlu bir $A\mathbf{x} = \mathbf{b}$ sisteminde Cramer kuralı her bilinmeyeni $x_j = \frac{\det(A_j)}{\det(A)}$ formülüyle verir; burada $A_j$, $A$ matrisinin $j$. sütunu yerine $\mathbf{b}$ yazılarak elde edilir. Paydada $\det(A)$ bulunduğundan sıfıra bölme olmaması için $\det(A) \ne 0$ koşulu (yani $A$’nın terslenebilir ve çözümün tek olması) şarttır. Sistemin homojen ($\mathbf{b} = \mathbf{0}$), simetrik ya da köşegen olması gerekmez.`,
   },
 
   // --- Bölüm 4: Vektör Uzayları (6 soru) ---
@@ -256,7 +256,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       '$\\{(x, y) \\mid xy = 0\\}$',
     ],
     correctIndex: 2,
-    explanation: 'Orijinden geçen $3x - 5y = 0$ doğrusu sıfır vektörünü içerir ve toplama ile skaler çarpmaya göre kapalıdır.',
+    explanation: String.raw`Bir $W$ alt kümesinin alt vektör uzayı olması için üç koşul gerekir: sıfır vektörünü içermesi, toplamaya kapalı olması ve skaler çarpmaya kapalı olması. $3x - 5y = 0$ doğrusu $(0, 0)$’ı içerir; $3x_1 - 5y_1 = 0$ ve $3x_2 - 5y_2 = 0$ iken $3(x_1+x_2)-5(y_1+y_2) = 0$ ve $3(cx_1)-5(cy_1) = c\cdot 0 = 0$ olduğundan tüm koşullar sağlanır. Diğerleri elenir: $y = 2x + 3$ orijinden geçmez, $x^2+y^2 \le 1$ skaler çarpmada ($2(1,0)=(2,0)$) dışarı taşar, $xy = 0$ ise toplamaya kapalı değildir ($(1,0)+(0,1)=(1,1)$).`,
   },
   {
     id: 'qz-ch4-02',
@@ -271,7 +271,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       '$\\{(2, 0, 0), (0, 3, 0)\\}$',
     ],
     correctIndex: 1,
-    explanation: 'Sıfır vektörünü içeren her küme daima lineer bağımlıdır ($0\\mathbf{v}_1 + 0\\mathbf{v}_2 + 1\\cdot\\mathbf{0} = \\mathbf{0}$).',
+    explanation: String.raw`$\mathbf{v}_1, \dots, \mathbf{v}_k$ vektörleri, $c_1\mathbf{v}_1 + \dots + c_k\mathbf{v}_k = \mathbf{0}$ denkleminin en az bir $c_i \ne 0$ olan aşikar olmayan çözümü varsa **lineer bağımlıdır**. İkinci kümede sıfır vektörü bulunduğu için $c_1 = 0, c_2 = 0, c_3 = 1 \ne 0$ seçildiğinde $0(1, 2, 0) + 0(0, 0, 1) + 1(0, 0, 0) = \mathbf{0}$ sağlanır; dolayısıyla sıfır vektörünü içeren her küme daima lineer bağımlıdır. Diğer üç kümedeki vektörler farklı bağımsız yönleri gösterdiğinden lineer bağımsızdır.`,
   },
   {
     id: 'qz-ch4-03',
@@ -286,7 +286,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       'Karar verilemez.',
     ],
     correctIndex: 1,
-    explanation: '$W(x) = e^{2x}$ özdeş olarak sıfırdan farklı olduğundan fonksiyonlar lineer bağımsızdır.',
+    explanation: String.raw`Bir $I$ aralığında türevlenebilen $f_1, f_2$ fonksiyonları için Wronskiyen determinantı $W(x) = \det\begin{bmatrix} f_1 & f_2 \\ f_1' & f_2' \end{bmatrix}$ olup, aralıkta **tek bir** $x_0$ noktasında bile $W(x_0) \ne 0$ olması fonksiyonların o aralıkta lineer bağımsız olması için yeterlidir. Burada $W(x) = e^{2x}$ her $x \in \mathbb{R}$ için pozitiftir (örneğin $W(0) = e^0 = 1 \ne 0$), dolayısıyla fonksiyonlar tüm $\mathbb{R}$ üzerinde lineer bağımsızdır. Yalnız $x = 0$’da bağımsız olduklarını söylemek yanlış olur; bağımsızlık noktasal değil tüm aralıkta geçerli bir özelliktir.`,
   },
   {
     id: 'qz-ch4-04',
@@ -301,7 +301,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       'Yalnız lineer bağımsız olması',
     ],
     correctIndex: 1,
-    explanation: 'Baz tanımı: $S$ kümesi hem $V$’yi germeli hem de lineer bağımsız olmalıdır.',
+    explanation: String.raw`Bir $S$ kümesinin $V$ vektör uzayının **bazı** olması için iki koşul birlikte gerekir: $V$’yi **germesi** (her vektörün $S$’nin lineer birleşimi olarak yazılabilmesi) ve **lineer bağımsız** olması (bu yazılımın tek olması). Sıfır vektörünü içeren bir küme daima bağımlı olacağından ilk seçenek elenir; yalnızca bağımsız olmak ise tüm uzayı germeye yetmeyebilir ve ortogonallik zorunlu bir şart değildir.`,
   },
   {
     id: 'qz-ch4-05',
@@ -311,7 +311,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
     prompt: 'Derecesi en fazla $3$ olan reel katsayılı polinomlar uzayı $P_3(\\mathbb{R})$’nin boyutu kaçtır?',
     options: ['$2$', '$3$', '$4$', '$5$'],
     correctIndex: 2,
-    explanation: String.raw`Standart baz $\{1, x, x^2, x^3\}$ olup $4$ elemanlıdır; genel kural $\dim(P_n(\mathbb{R})) = n + 1$.`,
+    explanation: String.raw`Bir vektör uzayının boyutu, herhangi bir bazındaki eleman sayısıdır. Derecesi en fazla $n$ olan $P_n(\mathbb{R})$ polinom uzayının genel elemanı $a_0 + a_1 x + \dots + a_n x^n$ olup standart baz $\{1, x, x^2, \dots, x^n\}$ kümesidir; dolayısıyla $\dim(P_n(\mathbb{R})) = n + 1$’dir. Burada $n = 3$ için baz $\{1, x, x^2, x^3\}$ olduğundan boyut $3 + 1 = 4$ bulunur ($3$ seçeneği sabit $1 = x^0$ terimini saymayı unutur).`,
   },
   {
     id: 'qz-ch4-06',
@@ -321,7 +321,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
     prompt: '$A$, $3 \\times 5$ boyutlu ve $\\operatorname{rank}(A) = 2$ ise $A\\mathbf{x} = \\mathbf{0}$ homojen sisteminin çözüm uzayının boyutu kaçtır?',
     options: ['$1$', '$2$', '$3$', '$5$'],
     correctIndex: 2,
-    explanation: String.raw`Çözüm uzayının boyutu $n - \operatorname{rank}(A) = 5 - 2 = 3$ (serbest değişken sayısı) olur.`,
+    explanation: String.raw`$m \times n$ boyutlu bir $A$ matrisi için Rank–Nullity teoremine göre $\operatorname{rank}(A) + \operatorname{nullity}(A) = n$ olur; burada $n$ **sütun** (bilinmeyen) sayısıdır ve $\operatorname{nullity}(A)$ ise $A\mathbf{x} = \mathbf{0}$ çözüm uzayının boyutunu (serbest değişken sayısını) verir. Bu soruda $m = 3$, $n = 5$ ve $\operatorname{rank}(A) = 2$ olduğundan boyut $5 - 2 = 3$ bulunur. Sütun sayısı $5$ yerine satır sayısı $3$’ü kullanmak $3 - 2 = 1$ hatalı sonucunu verir.`,
   },
 
   // --- Bölüm 5: İç Çarpım Uzayları (6 soru) ---
@@ -338,7 +338,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       '$\\langle c\\mathbf{x}, c\\mathbf{y} \\rangle = c\\langle \\mathbf{x}, \\mathbf{y} \\rangle$',
     ],
     correctIndex: 3,
-    explanation: String.raw`Homojenlik iki kez uygulanır: $\langle c\mathbf{x}, c\mathbf{y} \rangle = c^2 \langle \mathbf{x}, \mathbf{y} \rangle$ olmalıdır.`,
+    explanation: String.raw`Reel bir iç çarpımın 4 aksiyomu simetri, toplamsallık, homojenlik ($\langle c\mathbf{x}, \mathbf{y}\rangle = c\langle \mathbf{x}, \mathbf{y}\rangle$) ve pozitif tanımlılıktır ($\langle \mathbf{x}, \mathbf{x}\rangle \ge 0$, eşitlik ancak $\mathbf{x}=\mathbf{0}$ iken). Homojenlik ve simetri iki kez uygulandığında $\langle c\mathbf{x}, c\mathbf{y}\rangle = c\langle \mathbf{x}, c\mathbf{y}\rangle = c \cdot c\langle \mathbf{x}, \mathbf{y}\rangle = c^2\langle \mathbf{x}, \mathbf{y}\rangle$ elde edilir. Dolayısıyla $c^2$ yerine $c$ yazan dördüncü ifade bir aksiyom değildir ($c = 2$ gibi bir değerde hemen bozulur).`,
   },
   {
     id: 'qz-ch5-02',
@@ -348,7 +348,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
     prompt: String.raw`$\mathbb{R}^3$’te $\mathbf{u} = (2, 1, -1)$ ve $\mathbf{v} = (0, 3, 0)$ vektörleri arasındaki Öklid uzaklığı $d(\mathbf{u}, \mathbf{v})$ kaçtır?`,
     options: ['$3$', '$\\sqrt{5}$', '$\\sqrt{7}$', '$9$'],
     correctIndex: 0,
-    explanation: String.raw`$\mathbf{u} - \mathbf{v} = (2, -2, -1) \implies d(\mathbf{u}, \mathbf{v}) = \sqrt{2^2 + (-2)^2 + (-1)^2} = \sqrt{4 + 4 + 1} = \sqrt{9} = 3$.`,
+    explanation: String.raw`$\mathbb{R}^3$’te Öklid uzaklığı $d(\mathbf{u}, \mathbf{v}) = \|\mathbf{u} - \mathbf{v}\| = \sqrt{(u_1 - v_1)^2 + (u_2 - v_2)^2 + (u_3 - v_3)^2}$ formülüyle hesaplanır. Önce farkı alalım: $\mathbf{u} - \mathbf{v} = (2 - 0,\; 1 - 3,\; -1 - 0) = (2, -2, -1)$. Buradan $d(\mathbf{u}, \mathbf{v}) = \sqrt{2^2 + (-2)^2 + (-1)^2} = \sqrt{4 + 4 + 1} = \sqrt{9} = 3$ bulunur ($9$ karekökü unutulmuş halidir, $\sqrt{7}$ ise $(-1)^2 = +1$ yerine $-1$ alma hatasından gelir).`,
   },
   {
     id: 'qz-ch5-03',
@@ -358,7 +358,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
     prompt: 'Bir iç çarpım uzayında $\\|\\mathbf{u}\\| = 4$ ve $\\|\\mathbf{v}\\| = 5$ ise $\\langle \\mathbf{u}, \\mathbf{v} \\rangle$ aşağıdakilerden hangisi **olamaz**?',
     options: ['$-20$', '$0$', '$18$', '$21$'],
     correctIndex: 3,
-    explanation: String.raw`Cauchy-Schwarz eşitsizliğine göre $|\langle \mathbf{u}, \mathbf{v} \rangle| \le 4 \cdot 5 = 20$ olmalıdır; $21 > 20$ mümkün değildir.`,
+    explanation: String.raw`Cauchy–Schwarz eşitsizliğine göre $|\langle \mathbf{u}, \mathbf{v}\rangle| \le \|\mathbf{u}\|\,\|\mathbf{v}\|$, yani iç çarpım $[-\|\mathbf{u}\|\,\|\mathbf{v}\|,\; \|\mathbf{u}\|\,\|\mathbf{v}\|]$ aralığında kalmalıdır. $\|\mathbf{u}\| = 4$ ve $\|\mathbf{v}\| = 5$ için $|\langle \mathbf{u}, \mathbf{v}\rangle| \le 4 \cdot 5 = 20$, dolayısıyla $[-20, 20]$ aralığı geçerlidir. $-20$ (zıt yönlü eşitlik durumu), $0$ (diklik durumu) ve $18$ bu aralıktadır; ancak $21 > 20$ mümkün değildir.`,
   },
   {
     id: 'qz-ch5-04',
@@ -373,7 +373,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       'Yalnız $\\mathbb{R}^n$’de tanımlıdır.',
     ],
     correctIndex: 1,
-    explanation: 'Sıfırdan farklı ortogonal vektörlerden oluşan her küme mutlaka lineer bağımsızdır; normların $1$ olması ise ortonormallik şartıdır.',
+    explanation: String.raw`Bir $\{\mathbf{v}_1, \dots, \mathbf{v}_k\}$ kümesinde $i \ne j$ için $\langle \mathbf{v}_i, \mathbf{v}_j\rangle = 0$ ise küme **ortogonaldir**. $c_1\mathbf{v}_1 + \dots + c_k\mathbf{v}_k = \mathbf{0}$ eşitliğinin her iki yanını $\mathbf{v}_i$ ile iç çarparsak diğer tüm terimler sıfırlanır ve $c_i \|\mathbf{v}_i\|^2 = 0$ kalır; vektörler sıfırdan farklı ($\|\mathbf{v}_i\|^2 > 0$) olduğundan her $c_i = 0$ olur ve küme kesinlikle **lineer bağımsızdır**. Her elemanın normunun $1$ olması ise ortogonallik değil **ortonormallik** koşuludur.`,
   },
   {
     id: 'qz-ch5-05',
@@ -383,7 +383,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
     prompt: 'İç çarpım uzayında $\\mathbf{u} \\perp \\mathbf{v}$, $\\|\\mathbf{u}\\| = 3$ ve $\\|\\mathbf{v}\\| = 4$ ise $\\|\\mathbf{u} + \\mathbf{v}\\|$ kaçtır?',
     options: ['$5$', '$7$', '$12$', '$25$'],
     correctIndex: 0,
-    explanation: String.raw`Pisagor teoremine göre $\|\mathbf{u} + \mathbf{v}\|^2 = 3^2 + 4^2 = 25 \implies \|\mathbf{u} + \mathbf{v}\| = 5$.`,
+    explanation: String.raw`Normun karesi açıldığında $\|\mathbf{u} + \mathbf{v}\|^2 = \|\mathbf{u}\|^2 + 2\langle \mathbf{u}, \mathbf{v}\rangle + \|\mathbf{v}\|^2$ olur; $\mathbf{u} \perp \mathbf{v}$ olduğundan $\langle \mathbf{u}, \mathbf{v}\rangle = 0$ gider ve Pisagor teoremi $\|\mathbf{u} + \mathbf{v}\|^2 = \|\mathbf{u}\|^2 + \|\mathbf{v}\|^2$ elde edilir. Değerler yerine konursa $\|\mathbf{u} + \mathbf{v}\|^2 = 3^2 + 4^2 = 9 + 16 = 25$, buradan $\|\mathbf{u} + \mathbf{v}\| = \sqrt{25} = 5$ bulunur. $25$ karekökü alınmamış değerdir, $7 = 3 + 4$ ise yalnızca vektörler aynı yönlüyken geçerlidir.`,
   },
   {
     id: 'qz-ch5-06',
@@ -398,7 +398,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       'Vektörler arası açılar',
     ],
     correctIndex: 1,
-    explanation: String.raw`Gram-Schmidt sürecinin temel özelliği $\operatorname{span}\{\mathbf{w}_1, \dots, \mathbf{w}_k\} = \operatorname{span}\{\mathbf{v}_1, \dots, \mathbf{v}_k\}$ eşitliğini her $k$ için korumasıdır.`,
+    explanation: String.raw`Gram–Schmidt sürecinin $k$. adımında $\mathbf{w}_k$, $\mathbf{v}_k$ vektöründen önceki ortogonal vektörler üzerine olan izdüşümler çıkarılarak kurulur: $\mathbf{w}_k = \mathbf{v}_k - \sum_{j=1}^{k-1} \frac{\langle \mathbf{v}_k, \mathbf{w}_j\rangle}{\langle \mathbf{w}_j, \mathbf{w}_j\rangle}\mathbf{w}_j$. Yalnızca önceki vektörlerin bir lineer birleşimi çıkarıldığı için her adımda gerilen alt uzay değişmez: $\operatorname{span}\{\mathbf{w}_1, \dots, \mathbf{w}_k\} = \operatorname{span}\{\mathbf{v}_1, \dots, \mathbf{v}_k\}$. Koordinatlar, uzunluklar ve vektörler arası açılar ise dikliği sağlamak amacıyla özellikle değiştirilir.`,
   },
 
   // --- Bölüm 6: Lineer Dönüşümler ve Matris Gösterimi (6 soru) ---
@@ -415,7 +415,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       '$T(x, y) = (0, 0)$',
     ],
     correctIndex: 2,
-    explanation: '$T(0, 0) = (0, 1) \\ne (0, 0)$ olduğundan $T(x, y) = (x, y + 1)$ lineer dönüşüm olamaz.',
+    explanation: String.raw`Her lineer dönüşüm toplamsallık ve homojenlik sağladığından $T(\mathbf{0}) = \mathbf{0}$ koşulunu mutlaka yerine getirir (en hızlı eleme testi budur). $T(x, y) = (x, y + 1)$ dönüşümünde $(0, 0)$ yazıldığında $T(0, 0) = (0, 0 + 1) = (0, 1) \ne (0, 0)$ çıktığından sabit $+1$ ötelemesi lineerliği bozar. Diğer üç seçenek $x$ ve $y$’nin sabit terimsiz lineer birleşimleri olup birer matrisle temsil edilebilir ($T(x, y) = (0, 0)$ sıfır dönüşümü de lineerdir).`,
   },
   {
     id: 'qz-ch6-02',
@@ -430,7 +430,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       '$T$’nin simetrik olması',
     ],
     correctIndex: 1,
-    explanation: 'Lineer bir dönüşümün bire-bir olması ancak ve ancak çekirdeğinin yalnız sıfır vektöründen oluşmasıyla mümkündür.',
+    explanation: String.raw`Bir $T$ dönüşümünün **bire-bir** olması, $T(\mathbf{u}) = T(\mathbf{v})$ iken mutlaka $\mathbf{u} = \mathbf{v}$ olmasını gerektirir. Lineerlik sayesinde $T(\mathbf{u}) = T(\mathbf{v}) \iff T(\mathbf{u} - \mathbf{v}) = \mathbf{0} \iff \mathbf{u} - \mathbf{v} \in \operatorname{Çek} T$ yazılır; bu nedenle her çift için $\mathbf{u} = \mathbf{v}$ olması ancak ve ancak $\operatorname{Çek} T = \{\mathbf{0}\}$ koşuluna denktir. $\operatorname{Gör} T = \{\mathbf{0}\}$ sadece sıfır dönüşümünü verir ve $\dim(V) > \dim(W)$ durumunda $T$ bire-bir olamaz.`,
   },
   {
     id: 'qz-ch6-03',
@@ -440,7 +440,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
     prompt: '$T : \\mathbb{R}^5 \\to \\mathbb{R}^3$ lineer dönüşümünde $\\dim(\\operatorname{Gör} T) = 3$ ise $\\dim(\\operatorname{Çek} T)$ kaçtır?',
     options: ['$0$', '$1$', '$2$', '$3$'],
     correctIndex: 2,
-    explanation: String.raw`Boyut teoremine göre $\dim(\mathbb{R}^5) = \dim(\operatorname{Çek} T) + \dim(\operatorname{Gör} T) \implies 5 = \dim(\operatorname{Çek} T) + 3 \implies 2$.`,
+    explanation: String.raw`$T : V \to W$ lineer dönüşümü için **Rank–Nullity (Boyut) teoremine** göre $\dim(V) = \dim(\operatorname{Çek} T) + \dim(\operatorname{Gör} T)$ eşitliği geçerlidir; sol tarafta daima **tanım kümesinin** boyutu yer alır. Burada tanım kümesi $V = \mathbb{R}^5$ ($\dim V = 5$) ve $\dim(\operatorname{Gör} T) = 3$ olduğundan $5 = \dim(\operatorname{Çek} T) + 3 \implies \dim(\operatorname{Çek} T) = 5 - 3 = 2$ bulunur. Değer kümesinin boyutu olan $3$’ten çıkarmak ($3 - 3 = 0$) sık yapılan bir hatadır.`,
   },
   {
     id: 'qz-ch6-04',
@@ -450,7 +450,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
     prompt: '$T : P_3(\\mathbb{R}) \\to P_2(\\mathbb{R})$ lineer dönüşümünü temsil eden matrisin mertebesi kaçtır?',
     options: ['$3 \\times 4$', '$4 \\times 3$', '$2 \\times 3$', '$3 \\times 2$'],
     correctIndex: 0,
-    explanation: String.raw`$\dim(P_3) = 4$ (tanım kümesi: sütun sayısı), $\dim(P_2) = 3$ (değer kümesi: satır sayısı) olduğundan matris $3 \times 4$ boyutundadır.`,
+    explanation: String.raw`$T : V \to W$ dönüşümünün matrisi, $\dim(V) \times 1$ boyutlu bir girdi koordinat vektörünü çarpıp $\dim(W) \times 1$ boyutlu bir çıktı ürettiği için $\dim(W) \times \dim(V)$ (çıktı satırı $\times$ girdi sütunu) tipindedir. Ayrıca $\dim(P_n(\mathbb{R})) = n + 1$ olduğundan $\dim(P_3) = 3 + 1 = 4$ ve $\dim(P_2) = 2 + 1 = 3$ olur; bu nedenle matris $3 \times 4$ boyutundadır (kontrol: $(3\times 4)(4\times 1) = 3\times 1$). $4 \times 3$ satır ile sütunu ters yazar, $2 \times 3$ ve $3 \times 2$ ise sabit polinom terimi $1$’i saymayı unutur.`,
   },
   {
     id: 'qz-ch6-05',
@@ -460,7 +460,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
     prompt: '$T$ dönüşümünün matrisi $A$ ve $S$ dönüşümünün matrisi $B$ ise $S \\circ T$ bileşkesinin matrisi hangisidir?',
     options: ['$AB$', '$BA$', '$A + B$', '$A^{-1}B$'],
     correctIndex: 1,
-    explanation: '$(S \\circ T)(\\mathbf{x}) = S(T(\\mathbf{x})) = S(A\\mathbf{x}) = B(A\\mathbf{x}) = (BA)\\mathbf{x}$.',
+    explanation: String.raw`Fonksiyon bileşkesi **sağdan sola** uygulanır: $(S \circ T)(\mathbf{x}) = S(T(\mathbf{x}))$. Önce $T(\mathbf{x}) = A\mathbf{x}$, ardından bu sonuca $S(\mathbf{y}) = B\mathbf{y}$ uygulandığında $(S \circ T)(\mathbf{x}) = S(A\mathbf{x}) = B(A\mathbf{x}) = (BA)\mathbf{x}$ elde edilir. Bu yüzden $S \circ T$ bileşkesinin matrisi $BA$’dır; $AB$ çarpımı ise ters sıradaki $T \circ S$ dönüşümünü temsil eder.`,
   },
   {
     id: 'qz-ch6-06',
@@ -475,7 +475,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       '$B = A + P$',
     ],
     correctIndex: 0,
-    explanation: 'Aynı uzaydan kendisine tanımlı dönüşümlerde $P$ geçiş matrisi ile $B = P^{-1}AP$ benzerlik ilişkisi geçerlidir.',
+    explanation: String.raw`Aynı $T : V \to V$ operatörünü yeni bir tabana taşırken önce $P$ geçiş matrisiyle girdi yeni tabandan eski tabana çevrilir, sonra eski tabandaki $A$ matrisi uygulanır ve son olarak $P^{-1}$ ile çıktı yeni tabana geri döndürülür. Bu üç adım sağdan sola birleştirildiğinde $B = P^{-1}AP$ benzerlik ilişkisi elde edilir. Taban değişimi toplamalı değil çarpımsal olduğundan $B = A + P$ yanlıştır; $B = A^T$ ve $B = -A$ ise genel taban değişimini ifade etmez.`,
   },
 
   // --- Bölüm 7: Özdeğerler, Özvektörler ve Köşegenleştirme (6 soru) ---
@@ -492,7 +492,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       'Bir matrisin özdeğerleri daima birbirinden farklıdır.',
     ],
     correctIndex: 1,
-    explanation: 'Özvektör tanımında $A\\mathbf{x} = \\lambda\\mathbf{x}$ eşitliğini sağlayan $\\mathbf{x} \\ne \\mathbf{0}$ koşulu zorunludur; sıfır vektörü özvektör değildir.',
+    explanation: String.raw`Tanım gereği $A\mathbf{x} = \lambda\mathbf{x}$ eşitliğini sağlayan $\lambda$ sayısına özdeğer, **sıfırdan farklı** ($\mathbf{x} \ne \mathbf{0}$) $\mathbf{x}$ vektörüne ise özvektör denir. Eğer $\mathbf{x} = \mathbf{0}$ kabul edilseydi $A\mathbf{0} = \lambda\mathbf{0}$ her $\lambda$ ve her $A$ için sağlanacağından özdeğer kavramı anlamını yitirirdi. Buna karşılık özdeğerlerin kendisi sıfır, negatif, tekrarlı ya da karmaşık olabilir.`,
   },
   {
     id: 'qz-ch7-02',
@@ -507,7 +507,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       'Aynı özvektörlere sahiptirler.',
     ],
     correctIndex: 1,
-    explanation: '$|A - \\lambda I| = |PBP^{-1} - \\lambda PP^{-1}| = |P|\\,|B - \\lambda I|\\,|P^{-1}| = |B - \\lambda I|$ olduğundan özdeğerleri aynıdır.',
+    explanation: String.raw`$B = P^{-1}AP$ (yani $A = PBP^{-1}$) iken karakteristik polinom $p_A(\lambda) = \det(A - \lambda I)$ hesaplandığında: $\det(A - \lambda I) = \det\big(P(B - \lambda I)P^{-1}\big) = \det(P)\det(B - \lambda I)\det(P^{-1})$. $\det(P)\det(P^{-1}) = \det(I) = 1$ olduğundan $\det(A - \lambda I) = \det(B - \lambda I)$ bulunur; yani benzer matrisler aynı karakteristik polinoma ve aynı özdeğerlere sahiptir. Ancak matris elemanları ve özvektörler ($P$ ile dönüştüğünden) genellikle aynı değildir.`,
   },
   {
     id: 'qz-ch7-03',
@@ -522,7 +522,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       'Determinantı mutlaka $0$’dır.',
     ],
     correctIndex: 2,
-    explanation: 'Farklı özdeğerlere ait özvektörler lineer bağımsızdır; $3$ bağımsız özvektör $\\mathbb{R}^3$ için taban oluşturduğundan matris kesinlikle köşegenleştirilebilir.',
+    explanation: String.raw`$n \times n$ bir matrisin köşegenleştirilebilmesi için $\mathbb{R}^n$’de taban oluşturan $n$ adet lineer bağımsız özvektörünün bulunması yeterlidir. Farklı özdeğerlere karşılık gelen özvektörler daima lineer bağımsız olduğundan, $3 \times 3$ bir matrisin $3$ farklı reel özdeğeri varsa $3$ bağımsız özvektörü de mutlaka vardır ve matris kesinlikle köşegenleştirilebilir. Simetri şartı yalnızca *ortogonal* köşegenleştirme için gerekir; determinantın $0$ olması ise ancak özdeğerlerden biri $0$ ise gerçekleşir.`,
   },
   {
     id: 'qz-ch7-04',
@@ -532,7 +532,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
     prompt: 'Reel **simetrik** bir matrisin farklı özdeğerlerine karşılık gelen iki özvektörü arasındaki açı kaç derecedir?',
     options: ['$0^\\circ$', '$45^\\circ$', '$60^\\circ$', '$90^\\circ$'],
     correctIndex: 3,
-    explanation: 'Simetrik matrislerde farklı özdeğerlere ait özvektörler birbirine ortogonaldir ($90^\\circ$).',
+    explanation: String.raw`Reel **simetrik** bir matriste $A^T = A$ olduğundan $(A\mathbf{u})\cdot\mathbf{v} = \mathbf{u}\cdot(A^T\mathbf{v}) = \mathbf{u}\cdot(A\mathbf{v})$ eşitliği sağlanır. $A\mathbf{u} = \lambda_1\mathbf{u}$ ve $A\mathbf{v} = \lambda_2\mathbf{v}$ ($\lambda_1 \ne \lambda_2$) yazıldığında $\lambda_1(\mathbf{u}\cdot\mathbf{v}) = \lambda_2(\mathbf{u}\cdot\mathbf{v})$, yani $(\lambda_1 - \lambda_2)(\mathbf{u}\cdot\mathbf{v}) = 0$ çıkar. $\lambda_1 \ne \lambda_2$ olduğu için $\mathbf{u}\cdot\mathbf{v} = 0$ zorunludur; dolayısıyla bu iki özvektör birbirine diktir ve aralarındaki açı $90^\circ$’dir.`,
   },
   {
     id: 'qz-ch7-05',
@@ -547,7 +547,7 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       '$\\operatorname{iz}(A) = 0$ olması',
     ],
     correctIndex: 1,
-    explanation: '$\\det(A)$ tüm özdeğerlerin çarpımına eşittir; dolayısıyla $\\det(A) = 0 \\iff$ en az bir özdeğer $\\lambda = 0$’dır.',
+    explanation: String.raw`Bir $A$ kare matrisi ancak ve ancak $\det(A) = 0$ iken singülerdir (terslenemez). Karakteristik denklem $\det(A - \lambda I) = 0$ içinde $\lambda = 0$ yazıldığında doğrudan $\det(A) = 0$ elde edilir (aynı şekilde $\det(A) = \lambda_1 \cdots \lambda_n = 0$ ancak en az bir özdeğer $0$ iken sağlanır). Tüm özdeğerlerin negatif olması veya $\operatorname{iz}(A) = 0$ olması determinantı sıfır yapmaz; örneğin $\begin{bmatrix}1 & 0 \\ 0 & -1\end{bmatrix}$ matrisinin izi $0$, determinantı ise $-1 \ne 0$’dır.`,
   },
   {
     id: 'qz-ch7-06',
@@ -562,6 +562,6 @@ export const GENERAL_QUIZ: QuizQuestion[] = [
       '$4, -1, 2$ ve $5$',
     ],
     correctIndex: 0,
-    explanation: '$A$ ve $A^T$ aynı özdeğerlere sahiptir ($4, -1, 2$). Determinant ise bu özdeğerlerin çarpımıdır: $4 \\cdot (-1) \\cdot 2 = -8$.',
+    explanation: String.raw`Transpoz determinantı değiştirmediğinden $\det(A^T - \lambda I) = \det\big((A - \lambda I)^T\big) = \det(A - \lambda I)$ olur; yani $A$ ve $A^T$ **tamamen aynı özdeğerlere** ($4, -1, 2$) sahiptir. Determinant ise tüm özdeğerlerin çarpımına eşittir: $\det(A) = 4 \cdot (-1) \cdot 2 = (-4) \cdot 2 = -8$. Seçeneklerdeki $5 = 4 + (-1) + 2$ değeri determinant değil **izdir** (toplam), $\frac{1}{4}, -1, \frac{1}{2}$ ise $A^T$’nin değil $A^{-1}$’in özdeğerleridir.`,
   },
 ];

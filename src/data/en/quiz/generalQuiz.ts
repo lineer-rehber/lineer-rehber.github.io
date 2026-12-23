@@ -10,7 +10,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
     prompt: String.raw`What is the trace $\operatorname{tr}(A)$ of the following matrix? $$A = \begin{bmatrix} -2 & 7 & 4 \\ 0 & 6 & -3 \\ 0 & 0 & 1 \end{bmatrix}$$`,
     options: ['$5$', '$9$', '$11$', '$-12$'],
     correctIndex: 0,
-    explanation: 'The trace is the sum of the main diagonal entries: $(-2) + 6 + 1 = 5$.',
+    explanation: String.raw`The **trace** of a square matrix is the sum of its main diagonal entries: $\operatorname{tr}(A) = a_{11} + a_{22} + a_{33}$. Reading the diagonal entries $-2, 6, 1$ gives $\operatorname{tr}(A) = (-2) + 6 + 1 = 5$. Off-diagonal entries ($7, 4, -3$) are ignored, and $-12$ comes from multiplying the diagonal (the determinant) instead of adding it.`,
   },
   {
     id: 'qz-ch1-02',
@@ -25,7 +25,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       'Its determinant is always $1$.',
     ],
     correctIndex: 1,
-    explanation: 'Setting $i = j$ in $A^T = -A$ yields $a_{ii} = -a_{ii} \\implies a_{ii} = 0$.',
+    explanation: String.raw`Since $(A^T)_{ij} = a_{ji}$, the **skew-symmetric** condition $A^T = -A$ means $a_{ji} = -a_{ij}$ for every $i, j$. Setting $i = j$ on the main diagonal gives $a_{ii} = -a_{ii}$, so $2a_{ii} = 0$ and therefore $a_{ii} = 0$. Off-diagonal entries only come in opposite-sign pairs—they do not all need to be negative, nor must the determinant equal $1$.`,
   },
   {
     id: 'qz-ch1-03',
@@ -35,7 +35,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
     prompt: 'If $A$ is $3 \\times 5$ and $B$ is $5 \\times 2$, what is the order of $(AB)^T$?',
     options: ['$3 \\times 2$', '$5 \\times 5$', '$2 \\times 3$', 'Undefined'],
     correctIndex: 2,
-    explanation: '$AB$ has order $3 \\times 2$, so its transpose $(AB)^T$ has order $2 \\times 3$.',
+    explanation: String.raw`For a product $AB$ to exist, the inner dimensions must match, and $(m \times p)(p \times n)$ produces an $m \times n$ matrix. Here $A$ is $3 \times 5$ and $B$ is $5 \times 2$; since $5 = 5$, $AB$ is defined with size $3 \times 2$. Transposing swaps rows and columns, giving $(AB)^T$ of size $2 \times 3$ ($3 \times 2$ forgets the transpose, and $5 \times 5$ keeps the inner dimensions instead of the outer ones).`,
   },
   {
     id: 'qz-ch1-04',
@@ -45,7 +45,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
     prompt: 'If $A$ and $B$ are invertible $n \\times n$ matrices, what is $(AB)^{-1}$?',
     options: ['$A^{-1}B^{-1}$', '$B^{-1}A^{-1}$', '$(BA)^{-1}$', '$A^T B^T$'],
     correctIndex: 1,
-    explanation: 'Checking $(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = I_n$ shows the order reverses.',
+    explanation: String.raw`A matrix $X$ is the inverse of $AB$ if and only if $(AB)X = I_n$ and $X(AB) = I_n$ (the "socks-and-shoes" reverse-order rule). Testing $X = B^{-1}A^{-1}$ gives $(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = A I_n A^{-1} = A A^{-1} = I_n$, and similarly $(B^{-1}A^{-1})(AB) = B^{-1}(A^{-1}A)B = I_n$. Because matrix multiplication is not commutative in general, $A^{-1}B^{-1}$ fails since the middle $B$ and $A^{-1}$ cannot cancel.`,
   },
   {
     id: 'qz-ch1-05',
@@ -60,7 +60,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       'All sub-blocks must be invertible.',
     ],
     correctIndex: 2,
-    explanation: 'Block addition adds corresponding blocks entrywise, so $A_{ij}$ and $B_{ij}$ must share the same dimensions.',
+    explanation: String.raw`Block matrix addition works block by block: $(A + B)_{ij} = A_{ij} + B_{ij}$. Because two matrices can be added only when they have the exact same dimensions, every pair of corresponding sub-blocks $A_{ij}$ and $B_{ij}$ must share the same size (meaning both matrices are partitioned identically). Neither the matrices nor their blocks need to be square, diagonal, or invertible.`,
   },
   {
     id: 'qz-ch1-06',
@@ -75,7 +75,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       '$(3, -4)$',
     ],
     correctIndex: 0,
-    explanation: String.raw`$\|\mathbf{u}\| = \sqrt{36 + 64} = 10$, so $\frac{1}{10}(6, -8) = \left(\frac{3}{5}, -\frac{4}{5}\right)$.`,
+    explanation: String.raw`The unit vector in the same direction as a nonzero vector $\mathbf{u}$ is $\hat{\mathbf{u}} = \frac{\mathbf{u}}{\|\mathbf{u}\|}$, where the Euclidean norm is $\|\mathbf{u}\| = \sqrt{u_1^2 + u_2^2}$. For $\mathbf{u} = (6, -8)$, we get $\|\mathbf{u}\| = \sqrt{6^2 + (-8)^2} = \sqrt{36 + 64} = \sqrt{100} = 10$, so dividing by $10$ gives $\left(\frac{6}{10}, -\frac{8}{10}\right) = \left(\frac{3}{5}, -\frac{4}{5}\right)$. Note that $\left(-\frac{3}{5}, \frac{4}{5}\right)$ points the opposite way, $\left(\frac{6}{14}, -\frac{8}{14}\right)$ wrongly uses $|6|+|-8|=14$, and $(3, -4)$ has norm $5$ instead of $1$.`,
   },
 
   // --- Chapter 2 ---
@@ -92,7 +92,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       '$\\frac{2}{x} + y = 1$',
     ],
     correctIndex: 2,
-    explanation: '$\\sqrt{3}$ and $\\pi$ are real constants, and all unknowns appear linearly to the first power.',
+    explanation: String.raw`A **linear equation** has the form $a_1 x_1 + a_2 x_2 + \dots + a_n x_n = b$: coefficients are real constants, every variable appears to the first power, and variables are never multiplied together. In $\sqrt{3}\,x - \pi y + z = 7$, both $\sqrt{3}$ and $\pi$ are simply real constants, so every variable is linear. The other choices fail because of $x^2$ (degree $2$), $xy$ (product of variables), and $\frac{2}{x} = 2x^{-1}$ (power $-1$).`,
   },
   {
     id: 'qz-ch2-02',
@@ -107,7 +107,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       'Multiplying a row by $\\frac{1}{5}$',
     ],
     correctIndex: 1,
-    explanation: 'Multiplying a row by $0$ is irreversible and destroys information; the scalar must be nonzero.',
+    explanation: String.raw`The three **elementary row operations** are: (1) swapping two rows, (2) multiplying a row by a **nonzero** scalar $c \ne 0$, and (3) adding a scalar multiple of one row to another. Each operation is reversible, guaranteeing that the solution set stays unchanged. Multiplying a row by $0$ erases that equation irreversibly and destroys information, whereas multiplying by $\frac{1}{5} \ne 0$ is valid.`,
   },
   {
     id: 'qz-ch2-03',
@@ -122,7 +122,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       'Inconsistent (no solution)',
     ],
     correctIndex: 3,
-    explanation: 'That row reads $0 = 5$, a contradiction, so the system has no solution.',
+    explanation: String.raw`In an augmented matrix, a row $[a_1\;a_2\;a_3 \mid b]$ represents the equation $a_1 x + a_2 y + a_3 z = b$. Here $[0\;0\;0 \mid 5]$ translates to $0x + 0y + 0z = 5$, simplifying to the contradiction $0 = 5$. No values of $(x, y, z)$ can satisfy $0 = 5$, so the system is **inconsistent** with no solution (do not confuse this with $[0\;0\;0 \mid 0]$, which reads $0 = 0$ and can lead to infinitely many solutions).`,
   },
   {
     id: 'qz-ch2-04',
@@ -137,7 +137,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       'It has exactly one nonzero solution.',
     ],
     correctIndex: 2,
-    explanation: 'Since $6 > 4$ (more unknowns than equations), free variables must exist, giving infinitely many solutions.',
+    explanation: String.raw`Every **homogeneous** system $A\mathbf{x} = \mathbf{0}$ is consistent because $\mathbf{x} = \mathbf{0}$ is always a solution. With $m$ equations and $n$ unknowns, there are at most $m$ pivots, leaving at least $n - m$ free variables; here $6 - 4 = 2 \ge 1$ free variables must exist. Because each free variable can take any real value, there are infinitely many nontrivial solutions (and a linear system over $\mathbb{R}$ can never have just one nonzero solution).`,
   },
   {
     id: 'qz-ch2-05',
@@ -152,7 +152,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       '$A\\mathbf{x} = \\mathbf{b}$ has a unique solution for every $\\mathbf{b}$.',
     ],
     correctIndex: 1,
-    explanation: 'For invertible $A$, $A\\mathbf{x} = \\mathbf{0}$ has only the trivial solution $\\mathbf{x} = \\mathbf{0}$.',
+    explanation: String.raw`If an $n \times n$ matrix $A$ is invertible, it is row equivalent to $I_n$, factors as a product of elementary matrices, and $A\mathbf{x} = \mathbf{b}$ has the unique solution $\mathbf{x} = A^{-1}\mathbf{b}$ for every $\mathbf{b}$. In particular, setting $\mathbf{b} = \mathbf{0}$ gives only the trivial solution $\mathbf{x} = A^{-1}\mathbf{0} = \mathbf{0}$. Therefore claiming $A\mathbf{x} = \mathbf{0}$ has infinitely many solutions is false—that happens only when $A$ is singular (non-invertible).`,
   },
   {
     id: 'qz-ch2-06',
@@ -167,7 +167,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       'First $A^T\\mathbf{y} = \\mathbf{b}$, then $U\\mathbf{x} = \\mathbf{y}$',
     ],
     correctIndex: 1,
-    explanation: 'Setting $\\mathbf{y} = U\\mathbf{x}$ yields forward substitution $L\\mathbf{y} = \\mathbf{b}$ followed by back substitution $U\\mathbf{x} = \\mathbf{y}$.',
+    explanation: String.raw`Substituting $A = LU$ into $A\mathbf{x} = \mathbf{b}$ gives $L(U\mathbf{x}) = \mathbf{b}$. Defining the intermediate vector $\mathbf{y} = U\mathbf{x}$ splits this into two triangular solves: first solve the lower-triangular system $L\mathbf{y} = \mathbf{b}$ by forward substitution to get $\mathbf{y}$, then solve the upper-triangular system $U\mathbf{x} = \mathbf{y}$ by back substitution to get $\mathbf{x}$. Starting with $U\mathbf{y} = \mathbf{b}$ reverses the factorization order, which fails because $LU \ne UL$ in general.`,
   },
 
   // --- Chapter 3 ---
@@ -179,7 +179,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
     prompt: 'If the minor of entry $a_{32}$ in a square matrix is $M_{32} = -4$, what is its cofactor $A_{32}$?',
     options: ['$-4$', '$4$', '$-12$', '$12$'],
     correctIndex: 1,
-    explanation: '$A_{32} = (-1)^{3+2} M_{32} = (-1)^5(-4) = 4$.',
+    explanation: String.raw`The cofactor of entry $a_{ij}$ equals its signed minor: $A_{ij} = (-1)^{i+j} M_{ij}$. Here $i = 3$ and $j = 2$, so $i + j = 5$ is odd and $(-1)^5 = -1$. Therefore $A_{32} = (-1)^5 \cdot (-4) = (-1)(-4) = 4$; choosing $-4$ forgets the sign flip, while $\pm 12$ wrongly multiplies by the row index $3$.`,
   },
   {
     id: 'qz-ch3-02',
@@ -189,7 +189,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
     prompt: 'If $A$ is a $3 \\times 3$ matrix with $\\det(A) = 2$, what is $\\det(4A)$?',
     options: ['$8$', '$24$', '$32$', '$128$'],
     correctIndex: 3,
-    explanation: '$\\det(kA) = k^n \\det(A) = 4^3 \\cdot 2 = 64 \\cdot 2 = 128$.',
+    explanation: String.raw`Scaling one row multiplies a determinant by $k$; scaling an entire $n \times n$ matrix multiplies all $n$ rows, so $\det(kA) = k^n \det(A)$. Here $k = 4$, $n = 3$, and $\det(A) = 2$, giving $\det(4A) = 4^3 \cdot 2 = 64 \cdot 2 = 128$. Getting $8$ only pulls out a single factor of $4$ ($4 \cdot 2$), and $24$ multiplies by $n$ instead of raising to the $n$th power ($3 \cdot 4 \cdot 2$).`,
   },
   {
     id: 'qz-ch3-03',
@@ -204,7 +204,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       'Becomes $0$',
     ],
     correctIndex: 1,
-    explanation: 'Interchanging any two distinct rows (or columns) negates the determinant.',
+    explanation: String.raw`Swapping any two distinct rows (or columns) of a square matrix multiplies its determinant by $-1$. Because rows 1 and 3 are interchanged once, the new determinant becomes $(-1)^1 \det(A) = -\det(A)$. Only identical (or proportional) rows force the determinant to $0$; swapping rows preserves the magnitude and flips only the sign.`,
   },
   {
     id: 'qz-ch3-04',
@@ -214,7 +214,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
     prompt: String.raw`What is the determinant of the upper triangular matrix below? $$U = \begin{bmatrix} 3 & -5 & 8 \\ 0 & -2 & 7 \\ 0 & 0 & 4 \end{bmatrix}$$`,
     options: ['$-24$', '$5$', '$24$', '$0$'],
     correctIndex: 0,
-    explanation: 'Multiply the diagonal entries: $3(-2)(4) = -24$.',
+    explanation: String.raw`The determinant of any upper (or lower) triangular matrix is the product of its main diagonal entries: $\det(U) = u_{11} u_{22} u_{33}$. Cofactor expansion down column 1 confirms this: $\det(U) = 3 \cdot \det\begin{bmatrix} -2 & 7 \\ 0 & 4 \end{bmatrix} = 3 \cdot \big((-2)(4) - 7 \cdot 0\big) = 3 \cdot (-2) \cdot 4 = -24$. Notice that $5 = 3 + (-2) + 4$ is the trace (sum, not product), and $24$ drops the minus sign on $-2$.`,
   },
   {
     id: 'qz-ch3-05',
@@ -224,7 +224,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
     prompt: 'If $C = [A_{ij}]$ is the cofactor matrix of $A$, what is $\\operatorname{adj}(A)$?',
     options: ['$C$', '$-C$', '$C^T$', '$C^{-1}$'],
     correctIndex: 2,
-    explanation: 'The adjoint (adjugate) is the **transpose** of the cofactor matrix: $\\operatorname{adj}(A) = [A_{ij}]^T$.',
+    explanation: String.raw`The **adjoint (adjugate) matrix** of a square matrix $A$ is defined as the **transpose** of its cofactor matrix $C = [A_{ij}]$: $\operatorname{adj}(A) = C^T = [A_{ij}]^T$, placing $A_{ji}$ in position $(i, j)$. Transposing is essential because multiplying row $i$ of $A$ by column $i$ of $C^T$ pairs each entry $a_{ik}$ with its own cofactor $A_{ik}$, producing $\sum_k a_{ik} A_{ik} = \det(A)$ and giving $A\operatorname{adj}(A) = \det(A)\,I_n$. Skipping the transpose and using $C$ directly breaks this identity and yields the wrong inverse.`,
   },
   {
     id: 'qz-ch3-06',
@@ -239,7 +239,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       '$A$ is diagonal',
     ],
     correctIndex: 1,
-    explanation: 'Cramer’s rule divides by $D = \\det(A)$, so $\\det(A) \\ne 0$ is required.',
+    explanation: String.raw`For a square system $A\mathbf{x} = \mathbf{b}$, Cramer’s rule computes each unknown as $x_j = \frac{\det(A_j)}{\det(A)}$, where $A_j$ is formed by replacing column $j$ of $A$ with $\mathbf{b}$. Because $\det(A)$ is in the denominator, we require $\det(A) \ne 0$ (equivalently, $A$ is invertible and the solution is unique). The matrix $A$ does not need to be symmetric or diagonal, and $\mathbf{b} = \mathbf{0}$ merely makes the system homogeneous without guaranteeing uniqueness.`,
   },
 
   // --- Chapter 4 ---
@@ -256,7 +256,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       '$\\{(x, y) \\mid xy = 0\\}$',
     ],
     correctIndex: 2,
-    explanation: 'The line $3x - 5y = 0$ passes through the origin and is closed under addition and scalar multiplication.',
+    explanation: String.raw`A subset $W$ is a subspace if and only if it contains $\mathbf{0}$ and is closed under addition and scalar multiplication. For $3x - 5y = 0$, $(0,0)$ works; if $3x_1 - 5y_1 = 0$ and $3x_2 - 5y_2 = 0$, then $3(x_1+x_2)-5(y_1+y_2) = 0$ and $3(cx_1)-5(cy_1) = c(0) = 0$, so all three checks pass. The others fail: $y = 2x + 3$ misses the origin, $x^2+y^2 \le 1$ fails scaling ($2(1,0)=(2,0)$ leaves the disk), and $xy = 0$ fails addition ($(1,0)+(0,1)=(1,1)$ gives $1 \ne 0$).`,
   },
   {
     id: 'qz-ch4-02',
@@ -271,7 +271,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       '$\\{(2, 0, 0), (0, 3, 0)\\}$',
     ],
     correctIndex: 1,
-    explanation: 'Any set containing the zero vector is always linearly dependent.',
+    explanation: String.raw`Vectors $\mathbf{v}_1, \dots, \mathbf{v}_k$ are **linearly dependent** if $c_1\mathbf{v}_1 + \dots + c_k\mathbf{v}_k = \mathbf{0}$ has a solution with at least one $c_i \ne 0$. Because the second set contains $(0,0,0)$, choosing $c_1 = 0, c_2 = 0, c_3 = 1 \ne 0$ gives $0(1, 2, 0) + 0(0, 0, 1) + 1(0, 0, 0) = \mathbf{0}$—so any set containing the zero vector is always linearly dependent. The remaining three sets consist of nonzero vectors pointing in independent directions, so they are linearly independent.`,
   },
   {
     id: 'qz-ch4-03',
@@ -286,7 +286,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       'Cannot be determined.',
     ],
     correctIndex: 1,
-    explanation: 'Since $W(x) = e^{2x}$ is not identically zero, the functions are linearly independent.',
+    explanation: String.raw`For differentiable functions $f_1, f_2$ on an interval $I$, the Wronskian is $W(x) = \det\begin{bmatrix} f_1 & f_2 \\ f_1' & f_2' \end{bmatrix}$; if $W(x_0) \ne 0$ at **even one** point $x_0 \in I$, the functions are linearly independent on the entire interval. Here $W(x) = e^{2x} > 0$ for all real $x$ (for example, $W(0) = e^0 = 1 \ne 0$), so $f_1$ and $f_2$ are linearly independent everywhere. Claiming they are independent only at $x = 0$ treats linear independence as pointwise when it is actually an interval property.`,
   },
   {
     id: 'qz-ch4-04',
@@ -301,7 +301,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       'Only be linearly independent',
     ],
     correctIndex: 1,
-    explanation: 'By definition, a basis both spans $V$ and is linearly independent.',
+    explanation: String.raw`A subset $S$ is a **basis** of a vector space $V$ if and only if two conditions hold together: $S$ **spans** $V$ (every vector in $V$ is a linear combination of $S$) and $S$ is **linearly independent** (that representation is unique). Containing the zero vector automatically makes a set dependent, being independent alone may fall short of spanning $V$, and orthogonality is a helpful bonus rather than a requirement.`,
   },
   {
     id: 'qz-ch4-05',
@@ -311,7 +311,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
     prompt: 'What is the dimension of $P_3(\\mathbb{R})$ (real polynomials of degree at most $3$)?',
     options: ['$2$', '$3$', '$4$', '$5$'],
     correctIndex: 2,
-    explanation: 'The standard basis $\\{1, x, x^2, x^3\\}$ has $4$ elements ($n + 1$).',
+    explanation: String.raw`The dimension of a vector space equals the number of vectors in any basis. For $P_n(\mathbb{R})$, a general polynomial $a_0 + a_1 x + \dots + a_n x^n$ is built from the standard basis $\{1, x, x^2, \dots, x^n\}$, so $\dim(P_n(\mathbb{R})) = n + 1$. With $n = 3$, the basis $\{1, x, x^2, x^3\}$ has $3 + 1 = 4$ elements (choosing $3$ forgets to count the constant term $1 = x^0$).`,
   },
   {
     id: 'qz-ch4-06',
@@ -321,7 +321,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
     prompt: 'If $A$ is $3 \\times 5$ with $\\operatorname{rank}(A) = 2$, what is the dimension of the solution space of $A\\mathbf{x} = \\mathbf{0}$?',
     options: ['$1$', '$2$', '$3$', '$5$'],
     correctIndex: 2,
-    explanation: 'Dimension equals $n - \\operatorname{rank}(A) = 5 - 2 = 3$.',
+    explanation: String.raw`For an $m \times n$ matrix $A$, the Rank–Nullity theorem states $\operatorname{rank}(A) + \operatorname{nullity}(A) = n$, where $n$ is the number of **columns** (unknowns) and $\operatorname{nullity}(A)$ is the dimension of the solution space (number of free variables). With $m = 3$, $n = 5$, and $\operatorname{rank}(A) = 2$, we obtain $5 - 2 = 3$. Watch out: subtracting from the row count $m = 3$ instead of $n = 5$ mistakenly yields $3 - 2 = 1$.`,
   },
 
   // --- Chapter 5 ---
@@ -338,7 +338,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       '$\\langle c\\mathbf{x}, c\\mathbf{y} \\rangle = c\\langle \\mathbf{x}, \\mathbf{y} \\rangle$',
     ],
     correctIndex: 3,
-    explanation: 'Homogeneity pulls out $c$ from each slot: $\\langle c\\mathbf{x}, c\\mathbf{y} \\rangle = c^2 \\langle \\mathbf{x}, \\mathbf{y} \\rangle$.',
+    explanation: String.raw`The four real inner product axioms are symmetry, additivity, homogeneity ($\langle c\mathbf{x}, \mathbf{y}\rangle = c\langle \mathbf{x}, \mathbf{y}\rangle$), and positivity ($\langle \mathbf{x}, \mathbf{x}\rangle \ge 0$, with equality only when $\mathbf{x} = \mathbf{0}$). Applying homogeneity to each slot (via symmetry) pulls out $c$ twice: $\langle c\mathbf{x}, c\mathbf{y}\rangle = c\langle \mathbf{x}, c\mathbf{y}\rangle = c^2\langle \mathbf{x}, \mathbf{y}\rangle$. Therefore the fourth choice, which writes $c$ instead of $c^2$, is false (for example, it fails whenever $c = 2$).`,
   },
   {
     id: 'qz-ch5-02',
@@ -348,7 +348,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
     prompt: String.raw`What is the Euclidean distance $d(\mathbf{u}, \mathbf{v})$ between $\mathbf{u} = (2, 1, -1)$ and $\mathbf{v} = (0, 3, 0)$?`,
     options: ['$3$', '$\\sqrt{5}$', '$\\sqrt{7}$', '$9$'],
     correctIndex: 0,
-    explanation: '$\\mathbf{u} - \\mathbf{v} = (2, -2, -1) \\implies \\sqrt{4 + 4 + 1} = 3$.',
+    explanation: String.raw`In $\mathbb{R}^3$, the Euclidean distance is $d(\mathbf{u}, \mathbf{v}) = \|\mathbf{u} - \mathbf{v}\| = \sqrt{(u_1 - v_1)^2 + (u_2 - v_2)^2 + (u_3 - v_3)^2}$. Subtracting componentwise gives $\mathbf{u} - \mathbf{v} = (2 - 0,\; 1 - 3,\; -1 - 0) = (2, -2, -1)$. Squaring and summing yields $d(\mathbf{u}, \mathbf{v}) = \sqrt{2^2 + (-2)^2 + (-1)^2} = \sqrt{4 + 4 + 1} = \sqrt{9} = 3$ ($9$ forgets the square root, and $\sqrt{7}$ comes from writing $-1$ instead of $(-1)^2 = +1$).`,
   },
   {
     id: 'qz-ch5-03',
@@ -358,7 +358,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
     prompt: 'If $\\|\\mathbf{u}\\| = 4$ and $\\|\\mathbf{v}\\| = 5$ in an inner product space, which value can $\\langle \\mathbf{u}, \\mathbf{v} \\rangle$ **not** take?',
     options: ['$-20$', '$0$', '$18$', '$21$'],
     correctIndex: 3,
-    explanation: 'By Cauchy-Schwarz, $|\\langle \\mathbf{u}, \\mathbf{v} \\rangle| \\le 4 \\cdot 5 = 20$, so $21$ is impossible.',
+    explanation: String.raw`By the Cauchy–Schwarz inequality, $|\langle \mathbf{u}, \mathbf{v}\rangle| \le \|\mathbf{u}\|\,\|\mathbf{v}\|$, meaning the inner product must lie in $[-\|\mathbf{u}\|\,\|\mathbf{v}\|,\; \|\mathbf{u}\|\,\|\mathbf{v}\|]$. Plugging in $\|\mathbf{u}\| = 4$ and $\|\mathbf{v}\| = 5$ gives $|\langle \mathbf{u}, \mathbf{v}\rangle| \le 4 \cdot 5 = 20$, so allowed values fall in $[-20, 20]$. The values $-20$ (antiparallel equality case), $0$ (orthogonal vectors), and $18$ are all valid, whereas $21 > 20$ is impossible.`,
   },
   {
     id: 'qz-ch5-04',
@@ -373,7 +373,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       'It is defined only in $\\mathbb{R}^n$.',
     ],
     correctIndex: 1,
-    explanation: 'Any orthogonal set of nonzero vectors is guaranteed to be linearly independent.',
+    explanation: String.raw`A set $\{\mathbf{v}_1, \dots, \mathbf{v}_k\}$ is **orthogonal** when $\langle \mathbf{v}_i, \mathbf{v}_j\rangle = 0$ for all $i \ne j$. If $c_1\mathbf{v}_1 + \dots + c_k\mathbf{v}_k = \mathbf{0}$, taking the inner product with any $\mathbf{v}_i$ eliminates all other terms and leaves $c_i \|\mathbf{v}_i\|^2 = 0$; since each $\mathbf{v}_i \ne \mathbf{0}$ implies $\|\mathbf{v}_i\|^2 > 0$, every $c_i = 0$, proving linear independence. Requiring unit norm ($1$) is the extra condition for **orthonormality**, not mere orthogonality.`,
   },
   {
     id: 'qz-ch5-05',
@@ -383,7 +383,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
     prompt: 'If $\\mathbf{u} \\perp \\mathbf{v}$, $\\|\\mathbf{u}\\| = 3$, and $\\|\\mathbf{v}\\| = 4$, what is $\\|\\mathbf{u} + \\mathbf{v}\\|$?',
     options: ['$5$', '$7$', '$12$', '$25$'],
     correctIndex: 0,
-    explanation: 'By the Pythagorean theorem, $\\|\\mathbf{u} + \\mathbf{v}\\|^2 = 3^2 + 4^2 = 25 \\implies 5$.',
+    explanation: String.raw`Expanding the squared norm gives $\|\mathbf{u} + \mathbf{v}\|^2 = \|\mathbf{u}\|^2 + 2\langle \mathbf{u}, \mathbf{v}\rangle + \|\mathbf{v}\|^2$; because $\mathbf{u} \perp \mathbf{v}$ implies $\langle \mathbf{u}, \mathbf{v}\rangle = 0$, this reduces to the Pythagorean theorem $\|\mathbf{u} + \mathbf{v}\|^2 = \|\mathbf{u}\|^2 + \|\mathbf{v}\|^2$. Substituting gives $\|\mathbf{u} + \mathbf{v}\|^2 = 3^2 + 4^2 = 9 + 16 = 25$, so $\|\mathbf{u} + \mathbf{v}\| = \sqrt{25} = 5$. Note that $25$ forgets the square root, and $7 = 3 + 4$ holds only when the vectors point in the same direction.`,
   },
   {
     id: 'qz-ch5-06',
@@ -398,7 +398,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       'Angles between original vectors',
     ],
     correctIndex: 1,
-    explanation: '$\\operatorname{span}\\{\\mathbf{w}_1, \\dots, \\mathbf{w}_k\\} = \\operatorname{span}\\{\\mathbf{v}_1, \\dots, \\mathbf{v}_k\\}$ for every $k$.',
+    explanation: String.raw`At step $k$ of Gram–Schmidt, we construct $\mathbf{w}_k = \mathbf{v}_k - \sum_{j=1}^{k-1} \frac{\langle \mathbf{v}_k, \mathbf{w}_j\rangle}{\langle \mathbf{w}_j, \mathbf{w}_j\rangle}\mathbf{w}_j$ by subtracting off the projections onto the earlier orthogonal vectors. Because only a linear combination of the previous vectors is subtracted, the spanned subspace stays identical at every step: $\operatorname{span}\{\mathbf{w}_1, \dots, \mathbf{w}_k\} = \operatorname{span}\{\mathbf{v}_1, \dots, \mathbf{v}_k\}$. Coordinates, lengths, and angles are intentionally altered to achieve orthogonality.`,
   },
 
   // --- Chapter 6 ---
@@ -415,7 +415,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       '$T(x, y) = (0, 0)$',
     ],
     correctIndex: 2,
-    explanation: '$T(0, 0) = (0, 1) \\ne (0, 0)$, violating linearity.',
+    explanation: String.raw`Every linear transformation preserves additivity and scaling, which automatically forces $T(\mathbf{0}) = \mathbf{0}$ (the fastest screening test). Plugging $(0, 0)$ into $T(x, y) = (x, y + 1)$ yields $T(0, 0) = (0, 0 + 1) = (0, 1) \ne (0, 0)$, so the $+1$ shift breaks linearity immediately. The other three maps—including the zero map $T(x, y) = (0, 0)$—are pure linear combinations of $x$ and $y$ with no constant term, so all three are linear.`,
   },
   {
     id: 'qz-ch6-02',
@@ -430,7 +430,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       '$T$ is symmetric',
     ],
     correctIndex: 1,
-    explanation: 'A linear transformation is injective iff its kernel contains only the zero vector.',
+    explanation: String.raw`A transformation $T$ is **one-to-one (injective)** iff $T(\mathbf{u}) = T(\mathbf{v})$ forces $\mathbf{u} = \mathbf{v}$. By linearity, $T(\mathbf{u}) = T(\mathbf{v}) \iff T(\mathbf{u} - \mathbf{v}) = \mathbf{0} \iff \mathbf{u} - \mathbf{v} \in \ker T$, so $\mathbf{u} - \mathbf{v} = \mathbf{0}$ is guaranteed if and only if $\ker T = \{\mathbf{0}\}$. By contrast, $\operatorname{im} T = \{\mathbf{0}\}$ gives the zero map, and $\dim(V) > \dim(W)$ actually guarantees $T$ is *not* injective.`,
   },
   {
     id: 'qz-ch6-03',
@@ -440,7 +440,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
     prompt: 'For $T : \\mathbb{R}^5 \\to \\mathbb{R}^3$ with $\\dim(\\operatorname{im} T) = 3$, what is $\\dim(\\ker T)$?',
     options: ['$0$', '$1$', '$2$', '$3$'],
     correctIndex: 2,
-    explanation: 'Rank-Nullity gives $5 = \\dim(\\ker T) + 3 \\implies \\dim(\\ker T) = 2$.',
+    explanation: String.raw`For a linear map $T : V \to W$, the **Rank–Nullity theorem** states $\dim(V) = \dim(\ker T) + \dim(\operatorname{im} T)$, where the left side is always the dimension of the **domain** $V$. Here $V = \mathbb{R}^5$ so $\dim(V) = 5$, and $\dim(\operatorname{im} T) = 3$, giving $5 = \dim(\ker T) + 3 \implies \dim(\ker T) = 5 - 3 = 2$. Subtracting from the codomain dimension $3$ instead of the domain dimension $5$ mistakenly gives $3 - 3 = 0$.`,
   },
   {
     id: 'qz-ch6-04',
@@ -450,7 +450,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
     prompt: 'What is the size of the matrix representing a linear map $T : P_3(\\mathbb{R}) \\to P_2(\\mathbb{R})$?',
     options: ['$3 \\times 4$', '$4 \\times 3$', '$2 \\times 3$', '$3 \\times 2$'],
     correctIndex: 0,
-    explanation: '$\\dim(P_3) = 4$ (columns) and $\\dim(P_2) = 3$ (rows), so the matrix is $3 \\times 4$.',
+    explanation: String.raw`The matrix of a linear map $T : V \to W$ must turn a $\dim(V) \times 1$ input vector into a $\dim(W) \times 1$ output vector, so its size is $\dim(W) \times \dim(V)$ (codomain rows $\times$ domain columns). Since $\dim(P_n(\mathbb{R})) = n + 1$, we have $\dim(P_3) = 3 + 1 = 4$ and $\dim(P_2) = 2 + 1 = 3$, giving a $3 \times 4$ matrix (check: $(3\times 4)(4\times 1) = 3\times 1$). Writing $4 \times 3$ swaps rows and columns, while $2 \times 3$ and $3 \times 2$ forget the constant term $1$ in each polynomial basis.`,
   },
   {
     id: 'qz-ch6-05',
@@ -460,7 +460,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
     prompt: 'If $A$ represents $T$ and $B$ represents $S$, what matrix represents $S \\circ T$?',
     options: ['$AB$', '$BA$', '$A + B$', '$A^{-1}B$'],
     correctIndex: 1,
-    explanation: '$(S \\circ T)(\\mathbf{x}) = S(A\\mathbf{x}) = B(A\\mathbf{x}) = (BA)\\mathbf{x}$.',
+    explanation: String.raw`Function composition applies from **right to left**: $(S \circ T)(\mathbf{x}) = S(T(\mathbf{x}))$. Replacing $T(\mathbf{x})$ with $A\mathbf{x}$ and then applying $S(\mathbf{y}) = B\mathbf{y}$ yields $(S \circ T)(\mathbf{x}) = S(A\mathbf{x}) = B(A\mathbf{x}) = (BA)\mathbf{x}$. Thus the matrix of $S \circ T$ is $BA$, whereas $AB$ represents the opposite order $T \circ S$.`,
   },
   {
     id: 'qz-ch6-06',
@@ -475,7 +475,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       '$B = A + P$',
     ],
     correctIndex: 0,
-    explanation: 'Using the transition matrix $P$, $B = P^{-1}AP$ holds.',
+    explanation: String.raw`To express the same operator $T : V \to V$ in a new basis, we first convert the input from the new basis to the old basis using the invertible transition matrix $P$, then apply $A$ in the old basis, and finally convert the output back via $P^{-1}$. Composing right to left yields $B = P^{-1}AP$, so $A$ and $B$ are **similar** matrices. Basis changes act multiplicatively rather than additively (ruling out $B = A + P$), and neither $A^T$ nor $-A$ represents a general change of basis.`,
   },
 
   // --- Chapter 7 ---
@@ -492,7 +492,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       'Eigenvalues are always distinct.',
     ],
     correctIndex: 1,
-    explanation: 'An eigenvector is explicitly required to satisfy $\\mathbf{x} \\ne \\mathbf{0}$.',
+    explanation: String.raw`By definition, $\lambda$ is an eigenvalue and $\mathbf{x}$ is an eigenvector of $A$ when $A\mathbf{x} = \lambda\mathbf{x}$ and **$\mathbf{x} \ne \mathbf{0}$**. Allowing $\mathbf{x} = \mathbf{0}$ would make $A\mathbf{0} = \lambda\mathbf{0}$ trivially true for every matrix and every scalar $\lambda$, rendering eigenvalues meaningless. By contrast, eigenvalues themselves are allowed to be zero, negative, repeated, or complex—only eigenvectors must be nonzero.`,
   },
   {
     id: 'qz-ch7-02',
@@ -507,7 +507,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       'Identical eigenvectors',
     ],
     correctIndex: 1,
-    explanation: 'Since $|A - \\lambda I| = |P|\\,|B - \\lambda I|\\,|P^{-1}| = |B - \\lambda I|$, they share the same characteristic polynomial and eigenvalues.',
+    explanation: String.raw`Since $B = P^{-1}AP$ implies $A = PBP^{-1}$, we can compute the characteristic polynomial directly: $\det(A - \lambda I) = \det\big(P(B - \lambda I)P^{-1}\big) = \det(P)\det(B - \lambda I)\det(P^{-1})$. Because $\det(P)\det(P^{-1}) = \det(I) = 1$, this simplifies to $\det(B - \lambda I)$, so similar matrices always share the same characteristic polynomial and eigenvalues. Their individual entries and eigenvectors, however, generally differ (eigenvectors are mapped by $P$).`,
   },
   {
     id: 'qz-ch7-03',
@@ -522,7 +522,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       'Its determinant must be $0$.',
     ],
     correctIndex: 2,
-    explanation: 'Eigenvectors for distinct eigenvalues are linearly independent, forming a basis of $\\mathbb{R}^3$.',
+    explanation: String.raw`An $n \times n$ matrix is diagonalizable if and only if it has $n$ linearly independent eigenvectors (forming the columns of $P$ in $P^{-1}AP = D$). Because eigenvectors corresponding to distinct eigenvalues are always linearly independent, $3$ distinct real eigenvalues guarantee $3$ independent eigenvectors—a basis of $\mathbb{R}^3$—so the matrix is definitely diagonalizable. Symmetry is only required for *orthogonal* diagonalization, and $\det(A) = 0$ occurs only if one of the eigenvalues happens to be $0$.`,
   },
   {
     id: 'qz-ch7-04',
@@ -532,7 +532,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
     prompt: 'What is the angle between eigenvectors corresponding to distinct eigenvalues of a real **symmetric** matrix?',
     options: ['$0^\\circ$', '$45^\\circ$', '$60^\\circ$', '$90^\\circ$'],
     correctIndex: 3,
-    explanation: 'Eigenvectors corresponding to distinct eigenvalues of a real symmetric matrix are always orthogonal ($90^\\circ$).',
+    explanation: String.raw`For any real **symmetric** matrix ($A^T = A$), we have $(A\mathbf{u})\cdot\mathbf{v} = \mathbf{u}\cdot(A^T\mathbf{v}) = \mathbf{u}\cdot(A\mathbf{v})$. Plugging in $A\mathbf{u} = \lambda_1\mathbf{u}$ and $A\mathbf{v} = \lambda_2\mathbf{v}$ with $\lambda_1 \ne \lambda_2$ gives $\lambda_1(\mathbf{u}\cdot\mathbf{v}) = \lambda_2(\mathbf{u}\cdot\mathbf{v})$, so $(\lambda_1 - \lambda_2)(\mathbf{u}\cdot\mathbf{v}) = 0$. Since $\lambda_1 - \lambda_2 \ne 0$, we get $\mathbf{u}\cdot\mathbf{v} = 0$, meaning the two eigenvectors are orthogonal and meet at $90^\circ$.`,
   },
   {
     id: 'qz-ch7-05',
@@ -547,7 +547,7 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       '$\\operatorname{tr}(A) = 0$',
     ],
     correctIndex: 1,
-    explanation: '$\\det(A)$ is the product of all eigenvalues, so $\\det(A) = 0 \\iff \\lambda = 0$ is an eigenvalue.',
+    explanation: String.raw`A square matrix $A$ is singular (non-invertible) iff $\det(A) = 0$. Substituting $\lambda = 0$ directly into the characteristic equation $\det(A - \lambda I) = 0$ yields $\det(A) = 0$ (equivalently, the product $\det(A) = \lambda_1 \cdots \lambda_n = 0$ iff at least one $\lambda_i = 0$). Neither all-negative eigenvalues nor $\operatorname{tr}(A) = 0$ makes a matrix singular—for instance, $\begin{bmatrix}1 & 0 \\ 0 & -1\end{bmatrix}$ has trace $0$ yet $\det = -1 \ne 0$.`,
   },
   {
     id: 'qz-ch7-06',
@@ -562,6 +562,6 @@ export const GENERAL_QUIZ_EN: QuizQuestion[] = [
       '$4, -1, 2$ and $5$',
     ],
     correctIndex: 0,
-    explanation: '$A$ and $A^T$ share the exact same eigenvalues ($4, -1, 2$), and $\\det(A) = 4(-1)(2) = -8$.',
+    explanation: String.raw`Because transposing leaves determinants unchanged, $\det(A^T - \lambda I) = \det\big((A - \lambda I)^T\big) = \det(A - \lambda I)$, so $A$ and $A^T$ have the **exact same eigenvalues** ($4, -1, 2$). Meanwhile, the determinant is the product of all eigenvalues: $\det(A) = 4 \cdot (-1) \cdot 2 = (-4) \cdot 2 = -8$. Notice that $5 = 4 + (-1) + 2$ is the **trace** (sum), not the determinant, and the reciprocals $\frac{1}{4}, -1, \frac{1}{2}$ are the eigenvalues of $A^{-1}$ rather than $A^T$.`,
   },
 ];
