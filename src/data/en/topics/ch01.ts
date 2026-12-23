@@ -156,7 +156,11 @@ export const CH01_TOPICS_EN: TopicContent[] = [
         body: [
           'Let $A = [a_{ij}]$ and $B = [b_{ij}]$ be $m \\times n$ matrices and $\\lambda \\in \\mathbb{R}$ be a scalar (real number). Every operation acts entry by entry and keeps the exact same $m \\times n$ order:',
         ],
-        latex: String.raw`A + B = [a_{ij} + b_{ij}], \quad A - B = [a_{ij} - b_{ij}], \quad \lambda A = [\lambda a_{ij}]`,
+        latex: String.raw`\begin{aligned}
+\text{Addition:} &\quad A + B = [a_{ij} + b_{ij}] \\
+\text{Subtraction:} &\quad A - B = [a_{ij} - b_{ij}] \\
+\text{Scalar multiplication:} &\quad \lambda A = [\lambda a_{ij}]
+\end{aligned}`,
       },
       {
         type: 'paragraph',
@@ -265,7 +269,12 @@ export const CH01_TOPICS_EN: TopicContent[] = [
         body: [
           'For matrices $A, B$ of compatible orders and any scalar $\\lambda \\in \\mathbb{R}$, the rules below hold. Notice why **order reverses in a product**: if $A$ is $2 \\times 3$ and $B$ is $3 \\times 4$, then $AB$ is $2 \\times 4$, so $(AB)^T$ must be $4 \\times 2$. Writing $A^T B^T$ gives $(3 \\times 2)(4 \\times 3)$ (undefined!), whereas $B^T A^T$ gives $(4 \\times 3)(3 \\times 2) = 4 \\times 2$.',
         ],
-        latex: String.raw`(A^T)^T = A, \quad (A + B)^T = A^T + B^T, \quad (\lambda A)^T = \lambda A^T, \quad (AB)^T = B^T A^T`,
+        latex: String.raw`\begin{aligned}
+\text{1. Double transpose:} &\quad (A^T)^T = A \\
+\text{2. Transpose of a sum:} &\quad (A + B)^T = A^T + B^T \\
+\text{3. Scalar multiple:} &\quad (\lambda A)^T = \lambda A^T \\
+\text{4. Product (order reverses!):} &\quad (AB)^T = B^T A^T
+\end{aligned}`,
       },
       {
         type: 'callout',
@@ -358,7 +367,10 @@ export const CH01_TOPICS_EN: TopicContent[] = [
       },
       {
         type: 'formula',
-        latex: String.raw`\begin{bmatrix} 1 & 0 \\ 2 & 1 \end{bmatrix}\begin{bmatrix} 1 & 3 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 1 & 3 \\ 2 & 7 \end{bmatrix}, \qquad \begin{bmatrix} 1 & 3 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} 1 & 0 \\ 2 & 1 \end{bmatrix} = \begin{bmatrix} 7 & 3 \\ 2 & 1 \end{bmatrix}`,
+        latex: String.raw`\begin{aligned}
+A B &= \begin{bmatrix} 1 & 0 \\ 2 & 1 \end{bmatrix}\begin{bmatrix} 1 & 3 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 1 & 3 \\ 2 & 7 \end{bmatrix} \\
+B A &= \begin{bmatrix} 1 & 3 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} 1 & 0 \\ 2 & 1 \end{bmatrix} = \begin{bmatrix} 7 & 3 \\ 2 & 1 \end{bmatrix} \qquad (AB \ne BA)
+\end{aligned}`,
         caption: 'Order completely changes the outcome: $AB$ on the left does not equal $BA$ on the right.',
       },
       {
@@ -574,10 +586,10 @@ export const CH01_TOPICS_EN: TopicContent[] = [
           'For $\\mathbf{x} = (x_1, \\dots, x_n)$, $\\mathbf{y} = (y_1, \\dots, y_n) \\in \\mathbb{R}^n$ and $c \\in \\mathbb{R}$, operations act component by component just like matrices:',
         ],
         latex: String.raw`\begin{aligned}
-\mathbf{x} = \mathbf{y} &\iff x_i = y_i \quad (\forall i = 1,\dots,n) \\
-\mathbf{x} + \mathbf{y} &= (x_1 + y_1, \dots, x_n + y_n) \\
-\mathbf{x} - \mathbf{y} &= (x_1 - y_1, \dots, x_n - y_n) \\
-c\mathbf{x} &= (cx_1, \dots, cx_n)
+\text{Equality:} &\quad \mathbf{x} = \mathbf{y} \iff x_i = y_i \quad (\forall i = 1,\dots,n) \\
+\text{Addition:} &\quad \mathbf{x} + \mathbf{y} = (x_1 + y_1, \dots, x_n + y_n) \\
+\text{Subtraction:} &\quad \mathbf{x} - \mathbf{y} = (x_1 - y_1, \dots, x_n - y_n) \\
+\text{Scalar multiplication:} &\quad c\mathbf{x} = (cx_1, \dots, cx_n)
 \end{aligned}`,
       },
       {
@@ -603,10 +615,16 @@ c\mathbf{x} &= (cx_1, \dots, cx_n)
         kind: 'definition',
         title: 'Norm (Length), Euclidean Distance, and Unit Vector',
         body: [
-          'The **Euclidean norm (length)** is simply the Pythagorean theorem ($\\sqrt{x_1^2 + x_2^2}$) extended to $n$ dimensions. The **Euclidean distance** between two points $\\mathbf{x}, \\mathbf{y} \\in \\mathbb{R}^n$ is the length of the difference vector: $d(\\mathbf{x}, \\mathbf{y}) = \\|\\mathbf{x} - \\mathbf{y}\\|$.',
-          'A vector of length $1$ is a **unit vector**. Dividing a nonzero vector by its norm (**normalization**) keeps its direction intact while scaling its length to $1$—creating a pure "direction arrow".',
+          'In the formulas below, $\\mathbf{x} = (x_1, \\dots, x_n)$ and $\\mathbf{y} = (y_1, \\dots, y_n)$ are two vectors in $\\mathbb{R}^n$:',
+          '- **Euclidean norm ($\\|\\mathbf{x}\\|$):** The length of the vector—the Pythagorean theorem ($\\sqrt{x_1^2 + x_2^2}$) extended to $n$ dimensions.',
+          '- **Euclidean distance ($d(\\mathbf{x}, \\mathbf{y})$):** The straight-line distance between two points, computed as the length of their difference vector.',
+          '- **Unit vector ($\\mathbf{u}$):** A vector of length $1$. Dividing a nonzero vector $\\mathbf{x}$ by its length (**normalization**) keeps its direction intact and creates a pure “direction arrow.”',
         ],
-        latex: String.raw`\|\mathbf{x}\| = \sqrt{x_1^2 + x_2^2 + \cdots + x_n^2}, \qquad d(\mathbf{x}, \mathbf{y}) = \|\mathbf{x} - \mathbf{y}\|, \qquad \mathbf{u} = \frac{1}{\|\mathbf{x}\|}\mathbf{x}`,
+        latex: String.raw`\begin{aligned}
+\text{Norm (vector length):} &\quad \|\mathbf{x}\| = \sqrt{x_1^2 + x_2^2 + \cdots + x_n^2} \\
+\text{Euclidean distance:} &\quad d(\mathbf{x}, \mathbf{y}) = \|\mathbf{x} - \mathbf{y}\| \\
+\text{Unit vector (normalization):} &\quad \mathbf{u} = \frac{1}{\|\mathbf{x}\|}\mathbf{x} \qquad (\mathbf{x} \ne \mathbf{0})
+\end{aligned}`,
       },
       {
         type: 'formula',

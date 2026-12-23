@@ -25,7 +25,10 @@ export const CH07_TOPICS: TopicContent[] = [
           String.raw`$T : V \to V$ bir lineer dönüşüm olsun. $V$’deki **sıfırdan farklı** bir $\mathbf{x} \ne \mathbf{0}$ vektörü için aşağıdaki eşitliği sağlayan $\lambda$ sayısına $T$’nin bir **özdeğeri**, $\mathbf{x}$ vektörüne ise $\lambda$’ya karşılık gelen bir **özvektörü** denir.`,
           String.raw`Bir $A$ kare matrisi için aynı koşul: $A\mathbf{x} = \lambda\mathbf{x}$ ($\mathbf{x} \ne \mathbf{0}$).`,
         ],
-        latex: String.raw`T(\mathbf{x}) = \lambda\mathbf{x} \quad (\mathbf{x} \ne \mathbf{0}), \qquad A\mathbf{x} = \lambda\mathbf{x} \quad (\mathbf{x} \ne \mathbf{0})`,
+        latex: String.raw`\begin{aligned}
+\text{Lineer dönüşüm için:} &\quad T(\mathbf{x}) = \lambda\mathbf{x} \qquad (\lambda\text{: özdeğer, } \mathbf{x} \ne \mathbf{0}\text{: özvektör}) \\
+\text{Kare matris için:} &\quad A\mathbf{x} = \lambda\mathbf{x} \qquad (\lambda\text{: özdeğer, } \mathbf{x} \ne \mathbf{0}\text{: özvektör})
+\end{aligned}`,
       },
       {
         type: 'table',
@@ -216,7 +219,11 @@ export const CH07_TOPICS: TopicContent[] = [
         body: [
           String.raw`$n \times n$ bir $A$ kare matrisi için $D = P^{-1}AP$ ifadesi bir **köşegen matris** olacak şekilde terslenebilir bir $P$ matrisi varsa $A$’ya **köşegenleştirilebilir** denir. $P$’nin sütunları lineer bağımsız özvektörler, $D$’nin esas köşegen elemanları ise **aynı sırayla** bu özvektörlere ait özdeğerlerdir.`,
         ],
-        latex: String.raw`D = P^{-1}AP \iff A = PDP^{-1} \implies A^k = P\,\operatorname{diag}(\lambda_1^k, \dots, \lambda_n^k)\,P^{-1}`,
+        latex: String.raw`\begin{aligned}
+\text{Köşegenleştirme:} &\quad D = P^{-1} A P \\
+\text{Matrisi geri yazma:} &\quad A = P D P^{-1} \\
+k\text{. kuvvet kısayolu:} &\quad A^k = P D^k P^{-1} = P\,\operatorname{diag}(\lambda_1^k, \dots, \lambda_n^k)\,P^{-1}
+\end{aligned}`,
       },
       {
         type: 'callout',

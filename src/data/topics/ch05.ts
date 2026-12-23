@@ -141,9 +141,16 @@ export const CH05_TOPICS: TopicContent[] = [
         kind: 'definition',
         title: 'Genel Norm, Uzaklık ve Vektörler Arası Açı',
         body: [
-          String.raw`Bir $(V, \langle \cdot, \cdot \rangle)$ iç çarpım uzayında her $\mathbf{u}, \mathbf{v} \in V$ için:`,
+          String.raw`Bir $(V, \langle \cdot, \cdot \rangle)$ iç çarpım uzayında her $\mathbf{u}, \mathbf{v} \in V$ için üç temel büyüklük iç çarpımdan şöyle tanımlanır:`,
+          String.raw`- **Norm ($\|\mathbf{u}\|$):** Vektörün uzunluğudur; kendisiyle iç çarpımının karekökü alınır.`,
+          String.raw`- **Uzaklık ($d(\mathbf{u}, \mathbf{v})$):** İki vektörün farkının uzunluğudur.`,
+          String.raw`- **Açı ($\theta$):** Sıfırdan farklı iki vektör arasındaki açının kosinüsü, iç çarpımın uzunluklar çarpımına oranıdır.`,
         ],
-        latex: String.raw`\|\mathbf{u}\| = \sqrt{\langle \mathbf{u}, \mathbf{u} \rangle}, \qquad d(\mathbf{u}, \mathbf{v}) = \|\mathbf{u} - \mathbf{v}\|, \qquad \cos\theta = \frac{\langle \mathbf{u}, \mathbf{v} \rangle}{\|\mathbf{u}\|\,\|\mathbf{v}\|} \ (\mathbf{u},\mathbf{v}\ne \mathbf{0})`,
+        latex: String.raw`\begin{aligned}
+\text{Norm (vektörün uzunluğu):} &\quad \|\mathbf{u}\| = \sqrt{\langle \mathbf{u}, \mathbf{u} \rangle} \\
+\text{İki vektör arası uzaklık:} &\quad d(\mathbf{u}, \mathbf{v}) = \|\mathbf{u} - \mathbf{v}\| \\
+\text{İki vektör arası açı } (\theta): &\quad \cos\theta = \frac{\langle \mathbf{u}, \mathbf{v} \rangle}{\|\mathbf{u}\|\,\|\mathbf{v}\|} \qquad (\mathbf{u}, \mathbf{v} \ne \mathbf{0})
+\end{aligned}`,
       },
       {
         type: 'callout',
@@ -247,7 +254,10 @@ export const CH05_TOPICS: TopicContent[] = [
           String.raw`3. **Ortogonal ve Ortonormal Koordinatlar:** $S = \{\mathbf{v}_1, \dots, \mathbf{v}_n\}$ sıfırdan farklı bir **ortogonal baz** ise herhangi bir $\mathbf{u} \in V$ vektörünün açılımı denklem sistemi çözmeden doğrudan iç çarpımla bulunur:`,
           String.raw`Özel olarak $S$ bir **ortonormal baz** ise ($\|\mathbf{v}_i\| = 1$) paydalar $1$ olur ve $\mathbf{u} = \sum_{i=1}^n \langle \mathbf{u}, \mathbf{v}_i \rangle \mathbf{v}_i$ biçimine sadeleşir.`,
         ],
-        latex: String.raw`\mathbf{u} = \sum_{i=1}^{n} \frac{\langle \mathbf{u}, \mathbf{v}_i \rangle}{\|\mathbf{v}_i\|^2}\,\mathbf{v}_i \qquad \text{(ortonormal bazda: } \mathbf{u} = \sum_{i=1}^{n} \langle \mathbf{u}, \mathbf{v}_i \rangle\,\mathbf{v}_i\text{)}`,
+        latex: String.raw`\begin{aligned}
+\text{Ortogonal bazda } (\mathbf{v}_i \perp \mathbf{v}_j): &\quad \mathbf{u} = \sum_{i=1}^{n} \frac{\langle \mathbf{u}, \mathbf{v}_i \rangle}{\|\mathbf{v}_i\|^2}\,\mathbf{v}_i \\
+\text{Ortonormal bazda } (\|\mathbf{v}_i\| = 1): &\quad \mathbf{u} = \sum_{i=1}^{n} \langle \mathbf{u}, \mathbf{v}_i \rangle\,\mathbf{v}_i
+\end{aligned}`,
       },
       {
         type: 'table',
@@ -336,14 +346,14 @@ export const CH05_TOPICS: TopicContent[] = [
         kind: 'theorem',
         title: 'Gram-Schmidt Algoritması',
         body: [
-          String.raw`$\{\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_n\}$ bir baz (veya lineer bağımsız küme) olsun. Önce **ortogonal** $\{\mathbf{w}_1, \dots, \mathbf{w}_n\}$ vektörleri üretilir:`,
+          String.raw`Burada $\{\mathbf{v}_1, \dots, \mathbf{v}_n\}$ **verilen baz** (veya lineer bağımsız küme), $\mathbf{w}_1, \dots, \mathbf{w}_n$ üretilen **dikleştirilmiş (ortogonal) vektörler**, $\mathbf{u}_1, \dots, \mathbf{u}_n$ ise uzunlukları $1$ yapılan **birim (ortonormal) vektörlerdir**:`,
           String.raw`İki eşdeğer uygulama sırası vardır: (a) **Önce tüm $\mathbf{w}_k$ ortogonal vektörlerini üretip en sonda normalize etmek** (köklü sayılarla ara adımlarda uğraşmamak için el ile çözümde önerilir), (b) **Her adımda normalize edip** ($\mathbf{u}_j = \mathbf{w}_j / \|\mathbf{w}_j\|$) bir sonraki adımda $\mathbf{v}_k - \sum_{j=1}^{k-1} \langle \mathbf{v}_k, \mathbf{u}_j \rangle \mathbf{u}_j$ formülünü kullanmak. Her adımda $\operatorname{span}\{\mathbf{w}_1,\dots,\mathbf{w}_k\} = \operatorname{span}\{\mathbf{v}_1,\dots,\mathbf{v}_k\}$ korunur.`,
         ],
         latex: String.raw`\begin{aligned}
-\mathbf{w}_1 &= \mathbf{v}_1 \\
-\mathbf{w}_2 &= \mathbf{v}_2 - \frac{\langle \mathbf{v}_2, \mathbf{w}_1 \rangle}{\|\mathbf{w}_1\|^2}\mathbf{w}_1 \\
-\mathbf{w}_k &= \mathbf{v}_k - \sum_{j=1}^{k-1} \frac{\langle \mathbf{v}_k, \mathbf{w}_j \rangle}{\|\mathbf{w}_j\|^2}\mathbf{w}_j \\
-\mathbf{u}_k &= \frac{\mathbf{w}_k}{\|\mathbf{w}_k\|} \qquad (k = 1, \dots, n)
+\mathbf{w}_1 &= \mathbf{v}_1 && \text{(1. ortogonal vektör — aynen alınır)} \\
+\mathbf{w}_2 &= \mathbf{v}_2 - \frac{\langle \mathbf{v}_2, \mathbf{w}_1 \rangle}{\|\mathbf{w}_1\|^2}\mathbf{w}_1 && \text{(2. ortogonal vektör — gölge çıkarılır)} \\
+\mathbf{w}_k &= \mathbf{v}_k - \sum_{j=1}^{k-1} \frac{\langle \mathbf{v}_k, \mathbf{w}_j \rangle}{\|\mathbf{w}_j\|^2}\mathbf{w}_j && \text{(}k\text{. ortogonal vektör)} \\
+\mathbf{u}_k &= \frac{\mathbf{w}_k}{\|\mathbf{w}_k\|} && \text{(normalleştirme — birim vektör, } k = 1, \dots, n\text{)}
 \end{aligned}`,
       },
       {

@@ -141,9 +141,16 @@ export const CH05_TOPICS_EN: TopicContent[] = [
         kind: 'definition',
         title: 'Norm, Distance, and Angle',
         body: [
-          String.raw`In an inner product space $(V, \langle \cdot, \cdot \rangle)$, for any $\mathbf{u}, \mathbf{v} \in V$:`,
+          String.raw`In an inner product space $(V, \langle \cdot, \cdot \rangle)$, three geometric quantities are defined directly from the inner product for any $\mathbf{u}, \mathbf{v} \in V$:`,
+          String.raw`- **Norm ($\|\mathbf{u}\|$):** The length of a vector — the square root of its inner product with itself.`,
+          String.raw`- **Distance ($d(\mathbf{u}, \mathbf{v})$):** The length of the difference vector $\mathbf{u} - \mathbf{v}$.`,
+          String.raw`- **Angle ($\theta$):** For nonzero vectors, the cosine of the angle between them equals their inner product divided by the product of their lengths.`,
         ],
-        latex: String.raw`\|\mathbf{u}\| = \sqrt{\langle \mathbf{u}, \mathbf{u} \rangle}, \qquad d(\mathbf{u}, \mathbf{v}) = \|\mathbf{u} - \mathbf{v}\|, \qquad \cos\theta = \frac{\langle \mathbf{u}, \mathbf{v} \rangle}{\|\mathbf{u}\|\,\|\mathbf{v}\|} \ (\mathbf{u},\mathbf{v}\ne \mathbf{0})`,
+        latex: String.raw`\begin{aligned}
+\text{Norm (vector length):} &\quad \|\mathbf{u}\| = \sqrt{\langle \mathbf{u}, \mathbf{u} \rangle} \\
+\text{Distance between two vectors:} &\quad d(\mathbf{u}, \mathbf{v}) = \|\mathbf{u} - \mathbf{v}\| \\
+\text{Angle between two vectors } (\theta): &\quad \cos\theta = \frac{\langle \mathbf{u}, \mathbf{v} \rangle}{\|\mathbf{u}\|\,\|\mathbf{v}\|} \qquad (\mathbf{u}, \mathbf{v} \ne \mathbf{0})
+\end{aligned}`,
       },
       {
         type: 'callout',
@@ -247,7 +254,10 @@ export const CH05_TOPICS_EN: TopicContent[] = [
           String.raw`3. **Orthogonal and Orthonormal Coordinates:** If $S = \{\mathbf{v}_1, \dots, \mathbf{v}_n\}$ is a nonzero **orthogonal basis**, any $\mathbf{u} \in V$ expands directly via inner products without solving a linear system:`,
           String.raw`In particular, if $S$ is **orthonormal** ($\|\mathbf{v}_i\| = 1$), the denominators become $1$ and the expansion simplifies to $\mathbf{u} = \sum_{i=1}^n \langle \mathbf{u}, \mathbf{v}_i \rangle \mathbf{v}_i$.`,
         ],
-        latex: String.raw`\mathbf{u} = \sum_{i=1}^{n} \frac{\langle \mathbf{u}, \mathbf{v}_i \rangle}{\|\mathbf{v}_i\|^2}\,\mathbf{v}_i \qquad \text{(orthonormal basis: } \mathbf{u} = \sum_{i=1}^{n} \langle \mathbf{u}, \mathbf{v}_i \rangle\,\mathbf{v}_i\text{)}`,
+        latex: String.raw`\begin{aligned}
+\text{Orthogonal basis } (\mathbf{v}_i \perp \mathbf{v}_j): &\quad \mathbf{u} = \sum_{i=1}^{n} \frac{\langle \mathbf{u}, \mathbf{v}_i \rangle}{\|\mathbf{v}_i\|^2}\,\mathbf{v}_i \\
+\text{Orthonormal basis } (\|\mathbf{v}_i\| = 1): &\quad \mathbf{u} = \sum_{i=1}^{n} \langle \mathbf{u}, \mathbf{v}_i \rangle\,\mathbf{v}_i
+\end{aligned}`,
       },
       {
         type: 'table',
@@ -336,14 +346,14 @@ export const CH05_TOPICS_EN: TopicContent[] = [
         kind: 'theorem',
         title: 'Gram-Schmidt Algorithm',
         body: [
-          String.raw`Given a basis (or linearly independent set) $\{\mathbf{v}_1, \dots, \mathbf{v}_n\}$, first construct **orthogonal** vectors $\{\mathbf{w}_1, \dots, \mathbf{w}_n\}$:`,
+          String.raw`Here $\{\mathbf{v}_1, \dots, \mathbf{v}_n\}$ is the **given basis** (or linearly independent set), $\mathbf{w}_1, \dots, \mathbf{w}_n$ are the **orthogonalized vectors**, and $\mathbf{u}_1, \dots, \mathbf{u}_n$ are the final **unit-length (orthonormal) vectors**:`,
           String.raw`There are two equivalent ways to run the algorithm: (a) **Orthogonalize first, normalize at the end** (recommended by hand to avoid square roots in intermediate steps), or (b) **Normalize at every step** ($\mathbf{u}_j = \mathbf{w}_j / \|\mathbf{w}_j\|$) and subtract $\sum_{j=1}^{k-1} \langle \mathbf{v}_k, \mathbf{u}_j \rangle \mathbf{u}_j$. At every step, $\operatorname{span}\{\mathbf{w}_1,\dots,\mathbf{w}_k\} = \operatorname{span}\{\mathbf{v}_1,\dots,\mathbf{v}_k\}$.`,
         ],
         latex: String.raw`\begin{aligned}
-\mathbf{w}_1 &= \mathbf{v}_1 \\
-\mathbf{w}_2 &= \mathbf{v}_2 - \frac{\langle \mathbf{v}_2, \mathbf{w}_1 \rangle}{\|\mathbf{w}_1\|^2}\mathbf{w}_1 \\
-\mathbf{w}_k &= \mathbf{v}_k - \sum_{j=1}^{k-1} \frac{\langle \mathbf{v}_k, \mathbf{w}_j \rangle}{\|\mathbf{w}_j\|^2}\mathbf{w}_j \\
-\mathbf{u}_k &= \frac{\mathbf{w}_k}{\|\mathbf{w}_k\|} \qquad (k = 1, \dots, n)
+\mathbf{w}_1 &= \mathbf{v}_1 && \text{(1st orthogonal vector — keep as is)} \\
+\mathbf{w}_2 &= \mathbf{v}_2 - \frac{\langle \mathbf{v}_2, \mathbf{w}_1 \rangle}{\|\mathbf{w}_1\|^2}\mathbf{w}_1 && \text{(2nd orthogonal vector — subtract shadow)} \\
+\mathbf{w}_k &= \mathbf{v}_k - \sum_{j=1}^{k-1} \frac{\langle \mathbf{v}_k, \mathbf{w}_j \rangle}{\|\mathbf{w}_j\|^2}\mathbf{w}_j && \text{(}k\text{-th orthogonal vector)} \\
+\mathbf{u}_k &= \frac{\mathbf{w}_k}{\|\mathbf{w}_k\|} && \text{(normalize to unit length, } k = 1, \dots, n\text{)}
 \end{aligned}`,
       },
       {

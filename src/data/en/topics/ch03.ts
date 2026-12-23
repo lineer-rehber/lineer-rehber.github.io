@@ -25,7 +25,10 @@ export const CH03_TOPICS_EN: TopicContent[] = [
           'For the smallest square matrices, the rule is simply “main diagonal product minus anti-diagonal product”:',
           String.raw`For instance, $\begin{vmatrix} 4 & 1 \\ 2 & 3 \end{vmatrix} = 4 \cdot 3 - 1 \cdot 2 = 12 - 2 = 10$. This matrix stretches the unit square to a parallelogram of area $10$.`,
         ],
-        latex: String.raw`\det([a_{11}]) = a_{11}, \qquad \begin{vmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{vmatrix} = a_{11}a_{22} - a_{12}a_{21}`,
+        latex: String.raw`\begin{aligned}
+1 \times 1 \text{ matrix:} &\quad \det([a_{11}]) = a_{11} \\
+2 \times 2 \text{ matrix:} &\quad \begin{vmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{vmatrix} = a_{11}a_{22} - a_{12}a_{21}
+\end{aligned}`,
       },
       {
         type: 'callout',
@@ -47,7 +50,10 @@ export const CH03_TOPICS_EN: TopicContent[] = [
       },
       {
         type: 'formula',
-        latex: String.raw`A_{ij} = (-1)^{i+j} M_{ij}, \qquad \text{Sign matrix: } \begin{bmatrix} + & - & + & \cdots \\ - & + & - & \cdots \\ + & - & + & \cdots \\ \vdots & \vdots & \vdots & \ddots \end{bmatrix}`,
+        latex: String.raw`\begin{aligned}
+\text{Cofactor } (M_{ij}\text{: minor):} &\quad A_{ij} = (-1)^{i+j} M_{ij} \\
+\text{Checkerboard sign matrix:} &\quad \begin{bmatrix} + & - & + & \cdots \\ - & + & - & \cdots \\ + & - & + & \cdots \\ \vdots & \vdots & \vdots & \ddots \end{bmatrix}
+\end{aligned}`,
         caption: String.raw`Quick illustration: in $D = \begin{bmatrix} 2 & 0 & 1 \\ -1 & 3 & 4 \\ 5 & 1 & -2 \end{bmatrix}$, column 2 has a zero. Expanding along it kills $d_{12}=0$; for $d_{22}=3$, $A_{22} = (+1)\begin{vmatrix} 2 & 1 \\ 5 & -2 \end{vmatrix} = -9$, and for $d_{32}=1$, $A_{32} = (-1)\begin{vmatrix} 2 & 1 \\ -1 & 4 \end{vmatrix} = -9$. Hence $\det(D) = 0 + 3(-9) + 1(-9) = -36$.`,
       },
       {
@@ -57,7 +63,10 @@ export const CH03_TOPICS_EN: TopicContent[] = [
         body: [
           'An $n \\times n$ determinant can be expanded along **any** fixed row $i$ or fixed column $j$—every choice yields the exact same number. The smart strategy is always picking the row or column with the **most zeros**, because each zero wipes out an entire minor computation.',
         ],
-        latex: String.raw`\det(A) = \sum_{j=1}^{n} a_{ij} A_{ij} = \sum_{i=1}^{n} a_{ij} A_{ij}`,
+        latex: String.raw`\begin{aligned}
+\text{Along fixed row } i\text{ (}j\text{ varies):} &\quad \det(A) = \sum_{j=1}^{n} a_{ij} A_{ij} \\
+\text{Along fixed column } j\text{ (}i\text{ varies):} &\quad \det(A) = \sum_{i=1}^{n} a_{ij} A_{ij}
+\end{aligned}`,
       },
       {
         type: 'list',
@@ -347,8 +356,13 @@ export const CH03_TOPICS_EN: TopicContent[] = [
       },
       {
         type: 'formula',
-        latex: String.raw`\begin{cases} 2x + y = 7 \\ x - 3y = -7 \end{cases} \implies D = \begin{vmatrix} 2 & 1 \\ 1 & -3 \end{vmatrix} = -7, \quad D_x = \begin{vmatrix} 7 & 1 \\ -7 & -3 \end{vmatrix} = -14, \quad D_y = \begin{vmatrix} 2 & 7 \\ 1 & -7 \end{vmatrix} = -21`,
-        caption: 'Quick read: $x = \\frac{D_x}{D} = \\frac{-14}{-7} = 2$ and $y = \\frac{D_y}{D} = \\frac{-21}{-7} = 3$. Check: $2(2)+3=7$ and $2-3(3)=-7$.',
+        latex: String.raw`\begin{aligned}
+\text{System:} &\quad \begin{cases} 2x + y = 7 \\ x - 3y = -7 \end{cases} \\
+\text{Coefficient determinant:} &\quad D = \begin{vmatrix} 2 & 1 \\ 1 & -3 \end{vmatrix} = -7 \\
+\text{For } x\text{ (replace col 1 with }\mathbf{b}\text{):} &\quad D_x = \begin{vmatrix} 7 & 1 \\ -7 & -3 \end{vmatrix} = -14 \;\implies\; x = \frac{D_x}{D} = \frac{-14}{-7} = 2 \\
+\text{For } y\text{ (replace col 2 with }\mathbf{b}\text{):} &\quad D_y = \begin{vmatrix} 2 & 7 \\ 1 & -7 \end{vmatrix} = -21 \;\implies\; y = \frac{D_y}{D} = \frac{-21}{-7} = 3
+\end{aligned}`,
+        caption: 'Check: $2(2) + 3 = 7$ and $2 - 3(3) = -7$.',
       },
       {
         type: 'table',

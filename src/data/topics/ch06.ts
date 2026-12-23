@@ -25,7 +25,10 @@ export const CH06_TOPICS: TopicContent[] = [
           String.raw`$V$ ve $W$ iki reel vektör uzayı olsun. $T : V \to W$ fonksiyonu her $\mathbf{x}, \mathbf{y} \in V$ ve $c \in \mathbb{R}$ için aşağıdaki iki koşulu sağlıyorsa $T$’ye **lineer dönüşüm** denir:`,
           String.raw`Pratikte bu iki koşul tek satırda test edilebilir: $T(c_1\mathbf{x}_1 + c_2\mathbf{x}_2) = c_1 T(\mathbf{x}_1) + c_2 T(\mathbf{x}_2)$. Yani **"önce topla/ölçekle sonra $T$ uygula"** ile **"önce $T$ uygula sonra topla/ölçekle"** hep aynı sonucu vermelidir.`,
         ],
-        latex: String.raw`\text{(i)}\ T(\mathbf{x} + \mathbf{y}) = T(\mathbf{x}) + T(\mathbf{y}), \qquad \text{(ii)}\ T(c\mathbf{x}) = c\,T(\mathbf{x})`,
+        latex: String.raw`\begin{aligned}
+\text{1. Toplamsallık:} &\quad T(\mathbf{x} + \mathbf{y}) = T(\mathbf{x}) + T(\mathbf{y}) \\
+\text{2. Homojenlik (skaler koruma):} &\quad T(c\mathbf{x}) = c\,T(\mathbf{x})
+\end{aligned}`,
       },
       {
         type: 'table',
@@ -120,7 +123,10 @@ export const CH06_TOPICS: TopicContent[] = [
           String.raw`- **Çekirdek ($\operatorname{Çek} T$):** $W$’deki sıfır vektörüne giden $V$ vektörlerinin kümesi. $\operatorname{Çek} T$, **tanım uzayı $V$’nin** bir alt uzayıdır.`,
           String.raw`- **Görüntü ($\operatorname{Gör} T$):** $T$ altındaki tüm çıktıların kümesi. $\operatorname{Gör} T$, **değer uzayı $W$’nin** bir alt uzayıdır.`,
         ],
-        latex: String.raw`\operatorname{Çek} T = \{\mathbf{x} \in V \mid T(\mathbf{x}) = \mathbf{0}_W\}, \qquad \operatorname{Gör} T = \{T(\mathbf{x}) \mid \mathbf{x} \in V\}`,
+        latex: String.raw`\begin{aligned}
+\text{Çekirdek (sıfıra giden girdiler):} &\quad \operatorname{Çek} T = \{\mathbf{x} \in V \mid T(\mathbf{x}) = \mathbf{0}_W\} \\
+\text{Görüntü (tüm olası çıktılar):} &\quad \operatorname{Gör} T = \{T(\mathbf{x}) \mid \mathbf{x} \in V\}
+\end{aligned}`,
       },
       {
         type: 'paragraph',
@@ -414,7 +420,11 @@ Sütunları yan yana koyarsak $A = \begin{bmatrix} 1 & -1 \\ 1 & 1 \end{bmatrix}
           String.raw`**$B = Q^{-1} A P$ formülünün okunuşu (sağdan sola!):** Önce $P$ ile girdiyi yeni tabandan ($E'$) eski tabana ($E$) çevir $\to$ sonra eski matris $A$’yı uygula $\to$ son olarak $Q^{-1}$ ile çıktıyı eski tabandan ($F$) yeni tabana ($F'$) çevir! Sağlama: $[T(\mathbf{v})]_F = A[\mathbf{v}]_E = AP[\mathbf{v}]_{E'}$ ve $[T(\mathbf{v})]_F = Q[T(\mathbf{v})]_{F'} = QB[\mathbf{v}]_{E'} \implies AP = QB$.`,
           String.raw`Özel olarak **$V = W$** ve $E = F$, $E' = F'$ seçildiğinde $Q = P$ olur ve $B = P^{-1}AP$ elde edilir. Bu ilişkiyi sağlayan $A$ ve $B$ matrislerine **benzer matrisler** denir (aynı operatörün iki farklı koordinat sistemindeki görüntüsü!).`,
         ],
-        latex: String.raw`A = Q B P^{-1}, \qquad B = Q^{-1} A P \qquad \text{ve } (V = W \text{ için}) \qquad B = P^{-1} A P`,
+        latex: String.raw`\begin{aligned}
+\text{Eski taban matrisi } (A): &\quad A = Q B P^{-1} \\
+\text{Yeni taban matrisi } (B): &\quad B = Q^{-1} A P \\
+\text{Benzerlik } (V = W,\; Q = P): &\quad B = P^{-1} A P
+\end{aligned}`,
       },
       {
         type: 'table',

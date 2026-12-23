@@ -25,7 +25,10 @@ export const CH03_TOPICS: TopicContent[] = [
           'En küçük kare matrislerde kural doğrudan “esas köşegen çarpımı eksi yan köşegen çarpımı”dır:',
           String.raw`Örneğin $\begin{vmatrix} 4 & 1 \\ 2 & 3 \end{vmatrix} = 4 \cdot 3 - 1 \cdot 2 = 12 - 2 = 10$. Yani bu matris birim kareyi alanı $10$ olan bir paralelkenara dönüştürür.`,
         ],
-        latex: String.raw`\det([a_{11}]) = a_{11}, \qquad \begin{vmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{vmatrix} = a_{11}a_{22} - a_{12}a_{21}`,
+        latex: String.raw`\begin{aligned}
+1 \times 1 \text{ matris:} &\quad \det([a_{11}]) = a_{11} \\
+2 \times 2 \text{ matris:} &\quad \begin{vmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{vmatrix} = a_{11}a_{22} - a_{12}a_{21}
+\end{aligned}`,
       },
       {
         type: 'callout',
@@ -47,7 +50,10 @@ export const CH03_TOPICS: TopicContent[] = [
       },
       {
         type: 'formula',
-        latex: String.raw`A_{ij} = (-1)^{i+j} M_{ij}, \qquad \text{İşaret matrisi: } \begin{bmatrix} + & - & + & \cdots \\ - & + & - & \cdots \\ + & - & + & \cdots \\ \vdots & \vdots & \vdots & \ddots \end{bmatrix}`,
+        latex: String.raw`\begin{aligned}
+\text{Kofaktör } (M_{ij}\text{: minör):} &\quad A_{ij} = (-1)^{i+j} M_{ij} \\
+\text{Satranç tahtası işareti:} &\quad \begin{bmatrix} + & - & + & \cdots \\ - & + & - & \cdots \\ + & - & + & \cdots \\ \vdots & \vdots & \vdots & \ddots \end{bmatrix}
+\end{aligned}`,
         caption: String.raw`Hızlı örnek: $D = \begin{bmatrix} 2 & 0 & 1 \\ -1 & 3 & 4 \\ 5 & 1 & -2 \end{bmatrix}$ matrisinin 2. sütununda bir sıfır var. Bu sütuna göre açarken $d_{12}=0$ terimi düşer; $d_{22}=3$ için $A_{22} = (+1)\begin{vmatrix} 2 & 1 \\ 5 & -2 \end{vmatrix} = -9$ ve $d_{32}=1$ için $A_{32} = (-1)\begin{vmatrix} 2 & 1 \\ -1 & 4 \end{vmatrix} = -9$ bulunur. Sonuç: $\det(D) = 0 + 3(-9) + 1(-9) = -36$.`,
       },
       {
@@ -57,7 +63,10 @@ export const CH03_TOPICS: TopicContent[] = [
         body: [
           '$n \\times n$ bir $A$ matrisinin determinantı **istediğiniz herhangi bir** sabit $i$. satır veya sabit $j$. sütun boyunca açılabilir; hepsi aynı sayıyı verir. Bu yüzden akıllı seçim her zaman **en çok sıfır içeren satır veya sütuna** gitmektir — her sıfır bütün bir minör hesabını yok eder!',
         ],
-        latex: String.raw`\det(A) = \sum_{j=1}^{n} a_{ij} A_{ij} = \sum_{i=1}^{n} a_{ij} A_{ij}`,
+        latex: String.raw`\begin{aligned}
+\text{Sabit } i\text{. satıra göre açılım (}j\text{ değişir):} &\quad \det(A) = \sum_{j=1}^{n} a_{ij} A_{ij} \\
+\text{Sabit } j\text{. sütuna göre açılım (}i\text{ değişir):} &\quad \det(A) = \sum_{i=1}^{n} a_{ij} A_{ij}
+\end{aligned}`,
       },
       {
         type: 'list',
@@ -347,8 +356,13 @@ export const CH03_TOPICS: TopicContent[] = [
       },
       {
         type: 'formula',
-        latex: String.raw`\begin{cases} 2x + y = 7 \\ x - 3y = -7 \end{cases} \implies D = \begin{vmatrix} 2 & 1 \\ 1 & -3 \end{vmatrix} = -7, \quad D_x = \begin{vmatrix} 7 & 1 \\ -7 & -3 \end{vmatrix} = -14, \quad D_y = \begin{vmatrix} 2 & 7 \\ 1 & -7 \end{vmatrix} = -21`,
-        caption: 'Hızlı okuma: $x = \\frac{D_x}{D} = \\frac{-14}{-7} = 2$ ve $y = \\frac{D_y}{D} = \\frac{-21}{-7} = 3$. Doğrulama: $2(2)+3=7$ ve $2-3(3)=-7$.',
+        latex: String.raw`\begin{aligned}
+\text{Sistem:} &\quad \begin{cases} 2x + y = 7 \\ x - 3y = -7 \end{cases} \\
+\text{Katsayılar determinantı:} &\quad D = \begin{vmatrix} 2 & 1 \\ 1 & -3 \end{vmatrix} = -7 \\
+x\text{ için (1. sütuna sağ taraf):} &\quad D_x = \begin{vmatrix} 7 & 1 \\ -7 & -3 \end{vmatrix} = -14 \;\implies\; x = \frac{D_x}{D} = \frac{-14}{-7} = 2 \\
+y\text{ için (2. sütuna sağ taraf):} &\quad D_y = \begin{vmatrix} 2 & 7 \\ 1 & -7 \end{vmatrix} = -21 \;\implies\; y = \frac{D_y}{D} = \frac{-21}{-7} = 3
+\end{aligned}`,
+        caption: 'Doğrulama: $2(2) + 3 = 7$ ve $2 - 3(3) = -7$.',
       },
       {
         type: 'table',

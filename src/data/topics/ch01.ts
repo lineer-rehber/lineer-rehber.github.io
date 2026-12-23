@@ -154,9 +154,13 @@ export const CH01_TOPICS: TopicContent[] = [
         kind: 'definition',
         title: 'Toplama, Çıkarma ve Skaler ile Çarpma',
         body: [
-          '$A = [a_{ij}]$ ve $B = [b_{ij}]$ aynı $m \\times n$ mertebeden matrisler ve $\\lambda \\in \\mathbb{R}$ bir skaler (reel sayı) olsun. Her işlem kutu kutu (eleman bazlı) yapılır ve sonuç aynı $m \\times n$ mertebesinde kalır:',
+          '$A = [a_{ij}]$ ve $B = [b_{ij}]$ aynı $m \\times n$ mertebeden matrisler, $\\lambda \\in \\mathbb{R}$ bir skaler (reel sayı) olsun. Her işlem kutu kutu (eleman bazlı) yapılır ve sonuç aynı $m \\times n$ mertebesinde kalır:',
         ],
-        latex: String.raw`A + B = [a_{ij} + b_{ij}], \quad A - B = [a_{ij} - b_{ij}], \quad \lambda A = [\lambda a_{ij}]`,
+        latex: String.raw`\begin{aligned}
+\text{Toplama:} &\quad A + B = [a_{ij} + b_{ij}] \\
+\text{Çıkarma:} &\quad A - B = [a_{ij} - b_{ij}] \\
+\text{Skalerle çarpma:} &\quad \lambda A = [\lambda a_{ij}]
+\end{aligned}`,
       },
       {
         type: 'paragraph',
@@ -265,7 +269,12 @@ export const CH01_TOPICS: TopicContent[] = [
         body: [
           'Uygun mertebeden $A, B$ matrisleri ve $\\lambda \\in \\mathbb{R}$ skaleri için aşağıdaki kurallar geçerlidir. Özellikle **çarpımda sıranın tersine döndüğüne** dikkat edin: örneğin $A$ ($2 \\times 3$) ve $B$ ($3 \\times 4$) için $AB$ ($2 \\times 4$) olduğundan $(AB)^T$ ($4 \\times 2$) boyutundadır. $A^T B^T$ yazmaya kalksak $(3 \\times 2)(4 \\times 3)$ tanımsız olur; doğru boyut yalnızca $B^T A^T$ ile $(4 \\times 3)(3 \\times 2) = 4 \\times 2$ şeklinde tutar.',
         ],
-        latex: String.raw`(A^T)^T = A, \quad (A + B)^T = A^T + B^T, \quad (\lambda A)^T = \lambda A^T, \quad (AB)^T = B^T A^T`,
+        latex: String.raw`\begin{aligned}
+\text{1. Çift transpoz:} &\quad (A^T)^T = A \\
+\text{2. Toplamın transpozu:} &\quad (A + B)^T = A^T + B^T \\
+\text{3. Skaler katın transpozu:} &\quad (\lambda A)^T = \lambda A^T \\
+\text{4. Çarpımın transpozu (sıra döner!):} &\quad (AB)^T = B^T A^T
+\end{aligned}`,
       },
       {
         type: 'callout',
@@ -358,7 +367,10 @@ export const CH01_TOPICS: TopicContent[] = [
       },
       {
         type: 'formula',
-        latex: String.raw`\begin{bmatrix} 1 & 0 \\ 2 & 1 \end{bmatrix}\begin{bmatrix} 1 & 3 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 1 & 3 \\ 2 & 7 \end{bmatrix}, \qquad \begin{bmatrix} 1 & 3 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} 1 & 0 \\ 2 & 1 \end{bmatrix} = \begin{bmatrix} 7 & 3 \\ 2 & 1 \end{bmatrix}`,
+        latex: String.raw`\begin{aligned}
+A B &= \begin{bmatrix} 1 & 0 \\ 2 & 1 \end{bmatrix}\begin{bmatrix} 1 & 3 \\ 0 & 1 \end{bmatrix} = \begin{bmatrix} 1 & 3 \\ 2 & 7 \end{bmatrix} \\
+B A &= \begin{bmatrix} 1 & 3 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} 1 & 0 \\ 2 & 1 \end{bmatrix} = \begin{bmatrix} 7 & 3 \\ 2 & 1 \end{bmatrix} \qquad (AB \ne BA)
+\end{aligned}`,
         caption: 'Çarpımın sırası sonucu tamamen değiştirir: soldaki $AB$, sağdaki $BA$ matrisine eşit değildir.',
       },
       {
@@ -574,10 +586,10 @@ export const CH01_TOPICS: TopicContent[] = [
           '$\\mathbf{x} = (x_1, \\dots, x_n)$, $\\mathbf{y} = (y_1, \\dots, y_n) \\in \\mathbb{R}^n$ ve $c \\in \\mathbb{R}$ olmak üzere işlemler matrislerdeki gibi bileşen bileşen yapılır:',
         ],
         latex: String.raw`\begin{aligned}
-\mathbf{x} = \mathbf{y} &\iff x_i = y_i \quad (\forall i = 1,\dots,n) \\
-\mathbf{x} + \mathbf{y} &= (x_1 + y_1, \dots, x_n + y_n) \\
-\mathbf{x} - \mathbf{y} &= (x_1 - y_1, \dots, x_n - y_n) \\
-c\mathbf{x} &= (cx_1, \dots, cx_n)
+\text{Eşitlik:} &\quad \mathbf{x} = \mathbf{y} \iff x_i = y_i \quad (\forall i = 1,\dots,n) \\
+\text{Toplama:} &\quad \mathbf{x} + \mathbf{y} = (x_1 + y_1, \dots, x_n + y_n) \\
+\text{Çıkarma:} &\quad \mathbf{x} - \mathbf{y} = (x_1 - y_1, \dots, x_n - y_n) \\
+\text{Skaler çarpma:} &\quad c\mathbf{x} = (cx_1, \dots, cx_n)
 \end{aligned}`,
       },
       {
@@ -603,10 +615,16 @@ c\mathbf{x} &= (cx_1, \dots, cx_n)
         kind: 'definition',
         title: 'Norm (Uzunluk), Öklid Uzaklığı ve Birim Vektör',
         body: [
-          'Bir vektörün **Öklid normu (uzunluğu)**, lisedeki Pisagor teoreminin ($\\sqrt{x_1^2 + x_2^2}$) doğrudan $n$ boyuta genelleştirilmiş hâlidir. İki $\\mathbf{x}, \\mathbf{y} \\in \\mathbb{R}^n$ noktası arasındaki **Öklid uzaklığı** ise fark okunun uzunluğudur: $d(\\mathbf{x}, \\mathbf{y}) = \\|\\mathbf{x} - \\mathbf{y}\\|$.',
-          'Uzunluğu tam $1$ olan vektöre **birim vektör** denir. Sıfırdan farklı bir $\\mathbf{x}$ vektörünü kendi uzunluğuna bölerek (**normalleştirme**) yönünü hiç bozmadan uzunluğunu $1$’e indirgeriz; böylece saf bir “yön oku” elde ederiz.',
+          'Aşağıdaki formüllerde $\\mathbf{x} = (x_1, \\dots, x_n)$ ve $\\mathbf{y} = (y_1, \\dots, y_n)$ iki vektördür:',
+          '- **Öklid normu ($\\|\\mathbf{x}\\|$):** Vektörün uzunluğudur; lisedeki Pisagor teoreminin ($\\sqrt{x_1^2 + x_2^2}$) doğrudan $n$ boyuta genelleştirilmiş hâlidir.',
+          '- **Öklid uzaklığı ($d(\\mathbf{x}, \\mathbf{y})$):** İki nokta arasındaki uzaklıktır; fark okunun uzunluğu olarak hesaplanır.',
+          '- **Birim vektör ($\\mathbf{u}$):** Uzunluğu tam $1$ olan vektördür. Sıfırdan farklı $\\mathbf{x}$ vektörünü kendi uzunluğuna bölerek (**normalleştirme**) yönünü bozmadan saf bir “yön oku” elde ederiz.',
         ],
-        latex: String.raw`\|\mathbf{x}\| = \sqrt{x_1^2 + x_2^2 + \cdots + x_n^2}, \qquad d(\mathbf{x}, \mathbf{y}) = \|\mathbf{x} - \mathbf{y}\|, \qquad \mathbf{u} = \frac{1}{\|\mathbf{x}\|}\mathbf{x}`,
+        latex: String.raw`\begin{aligned}
+\text{Norm (vektörün uzunluğu):} &\quad \|\mathbf{x}\| = \sqrt{x_1^2 + x_2^2 + \cdots + x_n^2} \\
+\text{Öklid uzaklığı:} &\quad d(\mathbf{x}, \mathbf{y}) = \|\mathbf{x} - \mathbf{y}\| \\
+\text{Birim vektör (normalleştirme):} &\quad \mathbf{u} = \frac{1}{\|\mathbf{x}\|}\mathbf{x} \qquad (\mathbf{x} \ne \mathbf{0})
+\end{aligned}`,
       },
       {
         type: 'formula',

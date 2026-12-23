@@ -25,7 +25,10 @@ export const CH06_TOPICS_EN: TopicContent[] = [
           String.raw`Let $V$ and $W$ be real vector spaces. A map $T : V \to W$ is a **linear transformation** if for all $\mathbf{x}, \mathbf{y} \in V$ and $c \in \mathbb{R}$:`,
           String.raw`In practice, both axioms combine into one test: $T(c_1\mathbf{x}_1 + c_2\mathbf{x}_2) = c_1 T(\mathbf{x}_1) + c_2 T(\mathbf{x}_2)$. That means **"combine first, then apply $T$"** always matches **"apply $T$ first, then combine."**`,
         ],
-        latex: String.raw`\text{(i)}\ T(\mathbf{x} + \mathbf{y}) = T(\mathbf{x}) + T(\mathbf{y}), \qquad \text{(ii)}\ T(c\mathbf{x}) = c\,T(\mathbf{x})`,
+        latex: String.raw`\begin{aligned}
+\text{1. Additivity:} &\quad T(\mathbf{x} + \mathbf{y}) = T(\mathbf{x}) + T(\mathbf{y}) \\
+\text{2. Homogeneity (scaling):} &\quad T(c\mathbf{x}) = c\,T(\mathbf{x})
+\end{aligned}`,
       },
       {
         type: 'table',
@@ -120,7 +123,10 @@ export const CH06_TOPICS_EN: TopicContent[] = [
           String.raw`- **Kernel ($\ker T$):** vectors in $V$ mapped to $\mathbf{0}_W$; always a **subspace of the domain $V$**.`,
           String.raw`- **Image ($\operatorname{im} T$):** all reachable outputs of $T$; always a **subspace of the codomain $W$**.`,
         ],
-        latex: String.raw`\ker T = \{\mathbf{x} \in V \mid T(\mathbf{x}) = \mathbf{0}_W\}, \qquad \operatorname{im} T = \{T(\mathbf{x}) \mid \mathbf{x} \in V\}`,
+        latex: String.raw`\begin{aligned}
+\text{Kernel (inputs sent to zero):} &\quad \ker T = \{\mathbf{x} \in V \mid T(\mathbf{x}) = \mathbf{0}_W\} \\
+\text{Image (all reachable outputs):} &\quad \operatorname{im} T = \{T(\mathbf{x}) \mid \mathbf{x} \in V\}
+\end{aligned}`,
       },
       {
         type: 'paragraph',
@@ -413,7 +419,11 @@ Putting these as columns gives $A = \begin{bmatrix} 1 & -1 \\ 1 & 1 \end{bmatrix
           String.raw`**Reading $B = Q^{-1} A P$ right-to-left:** translate the input from the new basis ($E'$) to the old basis ($E$) with $P$ $\to$ apply the old matrix $A$ $\to$ translate the output from the old basis ($F$) to the new basis ($F'$) with $Q^{-1}$! Check: $[T(\mathbf{v})]_F = AP[\mathbf{v}]_{E'} = QB[\mathbf{v}]_{E'} \implies AP = QB$.`,
           String.raw`When **$V = W$** and $E = F$, $E' = F'$, we have $Q = P$, so $B = P^{-1}AP$. Such matrices $A$ and $B$ are called **similar** — the exact same operator viewed from two different coordinate systems!`,
         ],
-        latex: String.raw`A = Q B P^{-1}, \qquad B = Q^{-1} A P \qquad \text{and (for } V = W\text{)} \qquad B = P^{-1} A P`,
+        latex: String.raw`\begin{aligned}
+\text{Old-basis matrix } (A): &\quad A = Q B P^{-1} \\
+\text{New-basis matrix } (B): &\quad B = Q^{-1} A P \\
+\text{Similarity } (V = W,\; Q = P): &\quad B = P^{-1} A P
+\end{aligned}`,
       },
       {
         type: 'table',

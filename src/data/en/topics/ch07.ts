@@ -25,7 +25,10 @@ export const CH07_TOPICS_EN: TopicContent[] = [
           String.raw`For a linear operator $T : V \to V$, a scalar $\lambda$ is an **eigenvalue** if there exists a **nonzero** vector $\mathbf{x} \ne \mathbf{0}$ such that $T(\mathbf{x}) = \lambda\mathbf{x}$; $\mathbf{x}$ is a corresponding **eigenvector**.`,
           String.raw`For a square matrix $A$: $A\mathbf{x} = \lambda\mathbf{x}$ ($\mathbf{x} \ne \mathbf{0}$).`,
         ],
-        latex: String.raw`T(\mathbf{x}) = \lambda\mathbf{x} \quad (\mathbf{x} \ne \mathbf{0}), \qquad A\mathbf{x} = \lambda\mathbf{x} \quad (\mathbf{x} \ne \mathbf{0})`,
+        latex: String.raw`\begin{aligned}
+\text{For a linear operator:} &\quad T(\mathbf{x}) = \lambda\mathbf{x} \qquad (\lambda\text{: eigenvalue, } \mathbf{x} \ne \mathbf{0}\text{: eigenvector}) \\
+\text{For a square matrix:} &\quad A\mathbf{x} = \lambda\mathbf{x} \qquad (\lambda\text{: eigenvalue, } \mathbf{x} \ne \mathbf{0}\text{: eigenvector})
+\end{aligned}`,
       },
       {
         type: 'table',
@@ -216,7 +219,11 @@ export const CH07_TOPICS_EN: TopicContent[] = [
         body: [
           String.raw`An $n \times n$ matrix $A$ is **diagonalizable** if there exists an invertible matrix $P$ such that $D = P^{-1}AP$ is **diagonal**. The columns of $P$ are linearly independent eigenvectors of $A$, and the diagonal entries of $D$ are the corresponding eigenvalues **in the same order**.`,
         ],
-        latex: String.raw`D = P^{-1}AP \iff A = PDP^{-1} \implies A^k = P\,\operatorname{diag}(\lambda_1^k, \dots, \lambda_n^k)\,P^{-1}`,
+        latex: String.raw`\begin{aligned}
+\text{Diagonalization:} &\quad D = P^{-1} A P \\
+\text{Reconstructing } A: &\quad A = P D P^{-1} \\
+k\text{-th power shortcut:} &\quad A^k = P D^k P^{-1} = P\,\operatorname{diag}(\lambda_1^k, \dots, \lambda_n^k)\,P^{-1}
+\end{aligned}`,
       },
       {
         type: 'callout',
