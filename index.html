@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lineer Rehber — Etkileşimli Lineer Cebir Çalışma Rehberi</title>
+    <meta
+      name="description"
+      content="Dovlet Mommadov tarafından hazırlanan, 7 bölümlü sade ve özgün etkileşimli Lineer Cebir çalışma rehberi. KaTeX formüller, çözümlü örnekler, pratik sorular ve genel tekrar testleri."
+    />
+    <meta name="color-scheme" content="light" />
+    <script>
+      (function () {
+        var theme = 'light';
+        try {
+          var saved = localStorage.getItem('lineer-rehber-theme');
+          if (saved === 'dark' || saved === 'light') {
+            theme = saved;
+          }
+        } catch (e) {}
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.setAttribute('content', theme);
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

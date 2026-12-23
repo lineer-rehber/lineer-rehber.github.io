@@ -1,0 +1,98 @@
+import type { PracticeQuestion } from '../../../types/curriculum';
+
+export const CH02_PRACTICE_EN: PracticeQuestion[] = [
+  {
+    id: 'ch2-pr-01',
+    chapterId: 'ch2',
+    topicRef: '2.1 Linear Equations',
+    difficulty: 'Temel',
+    prompt: 'Which of the following equations are **nonlinear**? Briefly state why: (a) $x_1 - 4x_2 + \\frac{1}{3}x_3 = 0$, (b) $x_1^2 + 2x_2 = 7$, (c) $3\\cos(x) - y = 2$, (d) $e^2 x - \\ln(5) y = 1$.',
+    steps: [
+      '(a) Real constant coefficients, degree-1 unknowns → linear.',
+      '(b) Contains $x_1^2$ → nonlinear.',
+      '(c) Contains $\\cos(x)$ → nonlinear.',
+      '(d) $e^2$ and $\\ln(5)$ are real constants, degree-1 unknowns → linear.',
+    ],
+    answer: '(b) and (c) are nonlinear.',
+  },
+  {
+    id: 'ch2-pr-02',
+    chapterId: 'ch2',
+    topicRef: '2.2 Linear Systems',
+    difficulty: 'Temel',
+    prompt: String.raw`Choose $a$ and $b$ so that $$\begin{cases} 3x - 2y = 6 \\ ax + 4y = b \end{cases}$$ has **no solution**.`,
+    steps: [
+      'The lines must be parallel and distinct.',
+      '$\\frac{3}{a} = \\frac{-2}{4} = -\\frac{1}{2} \\Rightarrow a = -6$.',
+      'To avoid coinciding: $\\frac{6}{b} \\ne -\\frac{1}{2} \\Rightarrow b \\ne -12$.',
+    ],
+    answer: '$a = -6$ and $b \\ne -12$.',
+  },
+  {
+    id: 'ch2-pr-03',
+    chapterId: 'ch2',
+    topicRef: '2.4 Gauss-Jordan',
+    difficulty: 'Orta',
+    prompt: String.raw`Solve $$\begin{cases} x + 2y - z = 3 \\ 2x + 5y + z = 11 \\ -x - y + 4z = 2 \end{cases}$$ using Gauss-Jordan elimination.`,
+    steps: [
+      String.raw`Augmented matrix: $\left[\begin{array}{ccc|c} 1 & 2 & -1 & 3 \\ 2 & 5 & 1 & 11 \\ -1 & -1 & 4 & 2 \end{array}\right]$.`,
+      String.raw`$-2R_1+R_2\to R_2$ and $R_1+R_3\to R_3$: $\left[\begin{array}{ccc|c} 1 & 2 & -1 & 3 \\ 0 & 1 & 3 & 5 \\ 0 & 1 & 3 & 5 \end{array}\right]$.`,
+      String.raw`$-R_2+R_3\to R_3$ and $-2R_2+R_1\to R_1$: $\left[\begin{array}{ccc|c} 1 & 0 & -7 & -7 \\ 0 & 1 & 3 & 5 \\ 0 & 0 & 0 & 0 \end{array}\right]$.`,
+      'Setting $z = t \\in \\mathbb{R}$ yields $x = -7 + 7t$ and $y = 5 - 3t$.',
+    ],
+    answer: 'Infinitely many solutions: $(x, y, z) = (-7 + 7t,\\; 5 - 3t,\\; t)$, $t \\in \\mathbb{R}$.',
+  },
+  {
+    id: 'ch2-pr-04',
+    chapterId: 'ch2',
+    topicRef: '2.5 Homogeneous Systems',
+    difficulty: 'Orta',
+    prompt: String.raw`Find the solution set of $$\begin{cases} x + y - 2z + w = 0 \\ 2x + 2y - 3z + 3w = 0 \\ x + y - z + 2w = 0. \end{cases}$$`,
+    steps: [
+      String.raw`$-2R_1+R_2\to R_2$ and $-R_1+R_3\to R_3$: $\left[\begin{array}{cccc|c} 1 & 1 & -2 & 1 & 0 \\ 0 & 0 & 1 & 1 & 0 \\ 0 & 0 & 1 & 1 & 0 \end{array}\right]$.`,
+      String.raw`$-R_2+R_3\to R_3$ and $2R_2+R_1\to R_1$: $\left[\begin{array}{cccc|c} 1 & 1 & 0 & 3 & 0 \\ 0 & 0 & 1 & 1 & 0 \\ 0 & 0 & 0 & 0 & 0 \end{array}\right]$.`,
+      'With free variables $y = s, w = t$, we obtain $x = -s - 3t$ and $z = -t$.',
+    ],
+    answer: String.raw`$\{( -s - 3t,\; s,\; -t,\; t ) \mid s, t \in \mathbb{R}\}$.`,
+  },
+  {
+    id: 'ch2-pr-05',
+    chapterId: 'ch2',
+    topicRef: '2.6 Inverse Matrix',
+    difficulty: 'Orta',
+    prompt: String.raw`Find the inverse of $$A = \begin{bmatrix} 1 & 0 & 2 \\ 2 & 1 & 3 \\ 0 & -1 & 2 \end{bmatrix}$$ using Gauss-Jordan elimination.`,
+    steps: [
+      String.raw`Apply $-2R_1 + R_2 \to R_2$ to $[A \mid I_3]$: $\left[\begin{array}{ccc|ccc} 1 & 0 & 2 & 1 & 0 & 0 \\ 0 & 1 & -1 & -2 & 1 & 0 \\ 0 & -1 & 2 & 0 & 0 & 1 \end{array}\right]$.`,
+      String.raw`$R_2 + R_3 \to R_3$: $\left[\begin{array}{ccc|ccc} 1 & 0 & 2 & 1 & 0 & 0 \\ 0 & 1 & -1 & -2 & 1 & 0 \\ 0 & 0 & 1 & -2 & 1 & 1 \end{array}\right]$.`,
+      String.raw`$R_3 + R_2 \to R_2$ and $-2R_3 + R_1 \to R_1$: $\left[\begin{array}{ccc|ccc} 1 & 0 & 0 & 5 & -2 & -2 \\ 0 & 1 & 0 & -4 & 2 & 1 \\ 0 & 0 & 1 & -2 & 1 & 1 \end{array}\right]$.`,
+    ],
+    answer: String.raw`$A^{-1} = \begin{bmatrix} 5 & -2 & -2 \\ -4 & 2 & 1 \\ -2 & 1 & 1 \end{bmatrix}$.`,
+  },
+  {
+    id: 'ch2-pr-06',
+    chapterId: 'ch2',
+    topicRef: '2.7 Solving with A⁻¹',
+    difficulty: 'Temel',
+    prompt: String.raw`Given $$A = \begin{bmatrix} 1 & 0 & 2 \\ 2 & 1 & 3 \\ 0 & -1 & 2 \end{bmatrix}, \quad A^{-1} = \begin{bmatrix} 5 & -2 & -2 \\ -4 & 2 & 1 \\ -2 & 1 & 1 \end{bmatrix}$$ solve $A\mathbf{x} = \begin{bmatrix} 3 \\ 5 \\ -1 \end{bmatrix}$ using the inverse matrix method.`,
+    steps: [
+      String.raw`$\mathbf{x} = A^{-1}\mathbf{b} = \begin{bmatrix} 5 & -2 & -2 \\ -4 & 2 & 1 \\ -2 & 1 & 1 \end{bmatrix}\begin{bmatrix} 3 \\ 5 \\ -1 \end{bmatrix}$.`,
+      '$x_1 = 15 - 10 + 2 = 7$, $x_2 = -12 + 10 - 1 = -3$, $x_3 = -6 + 5 - 1 = -2$.',
+      'Check: $7 + 2(-2) = 3$, $14 - 3 - 6 = 5$, $3 - 4 = -1$.',
+    ],
+    answer: String.raw`$\mathbf{x} = (7, -3, -2)$.`,
+  },
+  {
+    id: 'ch2-pr-07',
+    chapterId: 'ch2',
+    topicRef: '2.8 LU Factorization',
+    difficulty: 'İleri',
+    prompt: String.raw`Given $$L = \begin{bmatrix} 1 & 0 & 0 \\ -2 & 1 & 0 \\ 1 & 3 & 1 \end{bmatrix}, \quad U = \begin{bmatrix} 3 & -1 & 2 \\ 0 & 2 & 1 \\ 0 & 0 & -4 \end{bmatrix}$$ with $A = LU$, solve $A\mathbf{x} = \begin{bmatrix} 3 \\ -4 \\ 5 \end{bmatrix}$ in two stages.`,
+    steps: [
+      'Forward substitution ($L\\mathbf{y} = \\mathbf{b}$): $y_1 = 3$; $-2(3) + y_2 = -4 \\Rightarrow y_2 = 2$; $3 + 3(2) + y_3 = 5 \\Rightarrow y_3 = -4$.',
+      'Back substitution ($U\\mathbf{x} = \\mathbf{y}$): $-4x_3 = -4 \\Rightarrow x_3 = 1$.',
+      '$2x_2 + 1 = 2 \\Rightarrow x_2 = \\frac{1}{2}$.',
+      '$3x_1 - \\frac{1}{2} + 2(1) = 3 \\Rightarrow 3x_1 = \\frac{3}{2} \\Rightarrow x_1 = \\frac{1}{2}$.',
+    ],
+    answer: String.raw`$\mathbf{x} = \left(\frac{1}{2}, \frac{1}{2}, 1\right)$.`,
+  },
+];

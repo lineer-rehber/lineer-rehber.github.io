@@ -1,0 +1,96 @@
+import type { PracticeQuestion } from '../../../types/curriculum';
+
+export const CH01_PRACTICE_EN: PracticeQuestion[] = [
+  {
+    id: 'ch1-pr-01',
+    chapterId: 'ch1',
+    topicRef: '1.1 Matrices',
+    difficulty: 'Temel',
+    prompt: String.raw`$$A = \begin{bmatrix} 2k & 5 & -1 \\ 0 & k - 3 & 4 \\ 0 & 0 & -k + 7 \end{bmatrix}$$ Given $\operatorname{tr}(A) = 14$, find $k$ and the diagonal entries of $A$.`,
+    steps: [
+      'Sum the main diagonal: $2k + (k - 3) + (-k + 7) = 14$.',
+      'Simplify: $2k + 4 = 14 \\Rightarrow 2k = 10 \\Rightarrow k = 5$.',
+      'Diagonal entries: $a_{11} = 10$, $a_{22} = 2$, $a_{33} = 2$.',
+    ],
+    answer: '$k = 5$; diagonal entries $(10, 2, 2)$.',
+  },
+  {
+    id: 'ch1-pr-02',
+    chapterId: 'ch1',
+    topicRef: '1.2 Addition & Scalar Mult.',
+    difficulty: 'Temel',
+    prompt: String.raw`$$A = \begin{bmatrix} 1 & -3 \\ 4 & 2 \end{bmatrix}, \quad B = \begin{bmatrix} -2 & 5 \\ 1 & 0 \end{bmatrix}$$ Compute $A - 2B + 3I_2$.`,
+    steps: [
+      String.raw`$-2B = \begin{bmatrix} 4 & -10 \\ -2 & 0 \end{bmatrix}$ and $3I_2 = \begin{bmatrix} 3 & 0 \\ 0 & 3 \end{bmatrix}$.`,
+      String.raw`Add entrywise: $\begin{bmatrix} 1+4+3 & -3-10+0 \\ 4-2+0 & 2+0+3 \end{bmatrix} = \begin{bmatrix} 8 & -13 \\ 2 & 5 \end{bmatrix}$.`,
+    ],
+    answer: String.raw`$\begin{bmatrix} 8 & -13 \\ 2 & 5 \end{bmatrix}$.`,
+  },
+  {
+    id: 'ch1-pr-03',
+    chapterId: 'ch1',
+    topicRef: '1.3 Transpose & Symmetry',
+    difficulty: 'Orta',
+    prompt: String.raw`Given $$C = \begin{bmatrix} 2 & -1 \\ 3 & 4 \end{bmatrix}$$ explicitly verify that $C + C^T$ is symmetric and $C - C^T$ is skew-symmetric.`,
+    steps: [
+      String.raw`$C^T = \begin{bmatrix} 2 & 3 \\ -1 & 4 \end{bmatrix}$.`,
+      String.raw`$C + C^T = \begin{bmatrix} 4 & 2 \\ 2 & 8 \end{bmatrix}$, which equals its transpose (symmetric).`,
+      String.raw`$C - C^T = \begin{bmatrix} 0 & -4 \\ 4 & 0 \end{bmatrix}$, whose transpose is $\begin{bmatrix} 0 & 4 \\ -4 & 0 \end{bmatrix} = -(C - C^T)$ (skew-symmetric).`,
+    ],
+    answer: String.raw`$C+C^T = \begin{bmatrix} 4 & 2 \\ 2 & 8 \end{bmatrix}$ symmetric; $C-C^T = \begin{bmatrix} 0 & -4 \\ 4 & 0 \end{bmatrix}$ skew-symmetric.`,
+  },
+  {
+    id: 'ch1-pr-04',
+    chapterId: 'ch1',
+    topicRef: '1.4 Matrix Multiplication',
+    difficulty: 'Orta',
+    prompt: String.raw`$$X = \begin{bmatrix} 1 & 2 & -1 \\ 3 & 0 & 2 \end{bmatrix}, \quad Y = \begin{bmatrix} 2 & 1 \\ -1 & 3 \\ 4 & 0 \end{bmatrix}$$ Compute $XY$. What is the order of $YX$?`,
+    steps: [
+      'Since $X$ is $2 \\times 3$ and $Y$ is $3 \\times 2$, $XY$ is $2 \\times 2$.',
+      '$(XY)_{11} = 1(2)+2(-1)+(-1)(4) = -4$, $(XY)_{12} = 1(1)+2(3)+(-1)(0) = 7$.',
+      '$(XY)_{21} = 3(2)+0(-1)+2(4) = 14$, $(XY)_{22} = 3(1)+0(3)+2(0) = 3$.',
+      'Since $Y$ is $3 \\times 2$ and $X$ is $2 \\times 3$, $YX$ is defined and has order $3 \\times 3$.',
+    ],
+    answer: String.raw`$XY = \begin{bmatrix} -4 & 7 \\ 14 & 3 \end{bmatrix}$; order of $YX$ is $3 \times 3$.`,
+  },
+  {
+    id: 'ch1-pr-05',
+    chapterId: 'ch1',
+    topicRef: '1.4 Inverse Matrix',
+    difficulty: 'Orta',
+    prompt: String.raw`$$A = \begin{bmatrix} 4 & 3 \\ 2 & 2 \end{bmatrix}, \quad B = \begin{bmatrix} 5 & 2 \\ 2 & 1 \end{bmatrix}$$ Compute $(AB)^{-1}$ using $B^{-1}A^{-1}$.`,
+    steps: [
+      String.raw`$A^{-1} = \frac{1}{8-6}\begin{bmatrix} 2 & -3 \\ -2 & 4 \end{bmatrix} = \begin{bmatrix} 1 & -3/2 \\ -1 & 2 \end{bmatrix}$.`,
+      String.raw`$B^{-1} = \frac{1}{5-4}\begin{bmatrix} 1 & -2 \\ -2 & 5 \end{bmatrix} = \begin{bmatrix} 1 & -2 \\ -2 & 5 \end{bmatrix}$.`,
+      String.raw`$(AB)^{-1} = B^{-1}A^{-1} = \begin{bmatrix} 1 & -2 \\ -2 & 5 \end{bmatrix}\begin{bmatrix} 1 & -3/2 \\ -1 & 2 \end{bmatrix} = \begin{bmatrix} 3 & -11/2 \\ -7 & 13 \end{bmatrix}$.`,
+    ],
+    answer: String.raw`$(AB)^{-1} = \begin{bmatrix} 3 & -11/2 \\ -7 & 13 \end{bmatrix}$.`,
+  },
+  {
+    id: 'ch1-pr-06',
+    chapterId: 'ch1',
+    topicRef: '1.5 Block Matrices',
+    difficulty: 'İleri',
+    prompt: String.raw`$$D = \begin{bmatrix} 3 & 0 & 0 \\ 0 & 1 & 2 \\ 0 & 0 & 4 \end{bmatrix}$$ Partition $D$ into $1\times 1$ and $2\times 2$ diagonal blocks to compute $D^3$.`,
+    steps: [
+      String.raw`$D = \begin{bmatrix} [3] & 0 \\ 0 & B \end{bmatrix}$, where $B = \begin{bmatrix} 1 & 2 \\ 0 & 4 \end{bmatrix}$.`,
+      String.raw`Raise each diagonal block to the power $3$: $D^3 = \begin{bmatrix} [27] & 0 \\ 0 & B^3 \end{bmatrix}$.`,
+      String.raw`$B^2 = \begin{bmatrix} 1 & 10 \\ 0 & 16 \end{bmatrix}$, $B^3 = B^2 B = \begin{bmatrix} 1 & 42 \\ 0 & 64 \end{bmatrix}$.`,
+    ],
+    answer: String.raw`$D^3 = \begin{bmatrix} 27 & 0 & 0 \\ 0 & 1 & 42 \\ 0 & 0 & 64 \end{bmatrix}$.`,
+  },
+  {
+    id: 'ch1-pr-07',
+    chapterId: 'ch1',
+    topicRef: '1.6 Vectors & Unit Vectors',
+    difficulty: 'Temel',
+    prompt: String.raw`Find the vector $\mathbf{z}$ of length $26$ pointing in the **opposite direction** to $\mathbf{w} = (-3, 4, 12)$.`,
+    hint: 'Find the unit vector of $\\mathbf{w}$, then multiply by $-26$.',
+    steps: [
+      '$\\|\\mathbf{w}\\| = \\sqrt{(-3)^2 + 4^2 + 12^2} = \\sqrt{169} = 13$.',
+      String.raw`Opposite unit vector: $-\frac{1}{13}(-3, 4, 12) = \left(\frac{3}{13}, -\frac{4}{13}, -\frac{12}{13}\right)$.`,
+      'Scale by $26$: $\\mathbf{z} = 2(3, -4, -12) = (6, -8, -24)$.',
+    ],
+    answer: String.raw`$\mathbf{z} = (6, -8, -24)$.`,
+  },
+];

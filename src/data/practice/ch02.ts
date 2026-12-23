@@ -1,0 +1,98 @@
+import type { PracticeQuestion } from '../../types/curriculum';
+
+export const CH02_PRACTICE: PracticeQuestion[] = [
+  {
+    id: 'ch2-pr-01',
+    chapterId: 'ch2',
+    topicRef: '2.1 Lineer Denklem',
+    difficulty: 'Temel',
+    prompt: 'Aşağıdaki denklemlerden hangileri **lineer değildir**? Gerekçesini kısaca yazınız:\n(a) $x_1 - 4x_2 + \\frac{1}{3}x_3 = 0$\n(b) $x_1^2 + 2x_2 = 7$\n(c) $3\\cos(x) - y = 2$\n(d) $e^2 x - \\ln(5) y = 1$',
+    steps: [
+      '(a) Katsayılar sabit reel sayı, bilinmeyenler 1. dereceden → lineerdir.',
+      '(b) $x_1^2$ karesi içerdiği için lineer değildir.',
+      '(c) $\\cos(x)$ bilinmeyenin doğrusal olmayan fonksiyonu olduğu için lineer değildir.',
+      '(d) $e^2$ ve $\\ln(5)$ reel sabitlerdir; bilinmeyenler 1. derecedendir → lineerdir.',
+    ],
+    answer: '(b) ve (c) lineer değildir.',
+  },
+  {
+    id: 'ch2-pr-02',
+    chapterId: 'ch2',
+    topicRef: '2.2 Denklem Sistemleri',
+    difficulty: 'Temel',
+    prompt: String.raw`$$\begin{cases} 3x - 2y = 6 \\ ax + 4y = b \end{cases}$$ sisteminin **çözümsüz** olması için $a$ ve $b$ nasıl seçilmelidir?`,
+    steps: [
+      'Doğruların paralel ama çakışık olmaması gerekir.',
+      '$\\frac{3}{a} = \\frac{-2}{4} = -\\frac{1}{2} \\Rightarrow a = -6$.',
+      'Çakışmamaları için $\\frac{6}{b} \\ne -\\frac{1}{2} \\Rightarrow b \\ne -12$.',
+    ],
+    answer: '$a = -6$ ve $b \\ne -12$.',
+  },
+  {
+    id: 'ch2-pr-03',
+    chapterId: 'ch2',
+    topicRef: '2.4 Gauss-Jordan',
+    difficulty: 'Orta',
+    prompt: String.raw`$$\begin{cases} x + 2y - z = 3 \\ 2x + 5y + z = 11 \\ -x - y + 4z = 2 \end{cases}$$ sistemini Gauss-Jordan yöntemiyle çözünüz.`,
+    steps: [
+      'İlaveli matris: $\\left[\\begin{array}{ccc|c} 1 & 2 & -1 & 3 \\\\ 2 & 5 & 1 & 11 \\\\ -1 & -1 & 4 & 2 \\end{array}\\right]$.',
+      '$-2R_1+R_2\\to R_2$ ve $R_1+R_3\\to R_3$: $\\left[\\begin{array}{ccc|c} 1 & 2 & -1 & 3 \\\\ 0 & 1 & 3 & 5 \\\\ 0 & 1 & 3 & 5 \\end{array}\\right]$.',
+      '$-R_2+R_3\\to R_3$ ve $-2R_2+R_1\\to R_1$: $\\left[\\begin{array}{ccc|c} 1 & 0 & -7 & -7 \\\\ 0 & 1 & 3 & 5 \\\\ 0 & 0 & 0 & 0 \\end{array}\\right]$.',
+      '$z = t \\in \\mathbb{R}$ serbest değişken alınırsa $x = -7 + 7t$, $y = 5 - 3t$.',
+    ],
+    answer: 'Sonsuz çözüm: $(x, y, z) = (-7 + 7t,\\; 5 - 3t,\\; t)$, $t \\in \\mathbb{R}$.',
+  },
+  {
+    id: 'ch2-pr-04',
+    chapterId: 'ch2',
+    topicRef: '2.5 Homojen Sistemler',
+    difficulty: 'Orta',
+    prompt: String.raw`$$\begin{cases} x + y - 2z + w = 0 \\ 2x + 2y - 3z + 3w = 0 \\ x + y - z + 2w = 0 \end{cases}$$ homojen sisteminin çözüm kümesini bulunuz.`,
+    steps: [
+      '$-2R_1+R_2\\to R_2$ ve $-R_1+R_3\\to R_3$: $\\left[\\begin{array}{cccc|c} 1 & 1 & -2 & 1 & 0 \\\\ 0 & 0 & 1 & 1 & 0 \\\\ 0 & 0 & 1 & 1 & 0 \\end{array}\\right]$.',
+      '$-R_2+R_3\\to R_3$ ve $2R_2+R_1\\to R_1$: $\\left[\\begin{array}{cccc|c} 1 & 1 & 0 & 3 & 0 \\\\ 0 & 0 & 1 & 1 & 0 \\\\ 0 & 0 & 0 & 0 & 0 \\end{array}\\right]$.',
+      'Serbest değişkenler $y = s$, $w = t$ alınırsa $x = -s - 3t$ ve $z = -t$.',
+    ],
+    answer: String.raw`$\{( -s - 3t,\; s,\; -t,\; t ) \mid s, t \in \mathbb{R}\}$.`,
+  },
+  {
+    id: 'ch2-pr-05',
+    chapterId: 'ch2',
+    topicRef: '2.6 Ters Matris',
+    difficulty: 'Orta',
+    prompt: String.raw`$$A = \begin{bmatrix} 1 & 0 & 2 \\ 2 & 1 & 3 \\ 0 & -1 & 2 \end{bmatrix}$$ matrisinin tersini Gauss-Jordan yöntemiyle bulunuz.`,
+    steps: [
+      '$[A \\mid I_3]$ üzerinde $-2R_1 + R_2 \\to R_2$: $\\left[\\begin{array}{ccc|ccc} 1 & 0 & 2 & 1 & 0 & 0 \\\\ 0 & 1 & -1 & -2 & 1 & 0 \\\\ 0 & -1 & 2 & 0 & 0 & 1 \\end{array}\\right]$.',
+      '$R_2 + R_3 \\to R_3$: $\\left[\\begin{array}{ccc|ccc} 1 & 0 & 2 & 1 & 0 & 0 \\\\ 0 & 1 & -1 & -2 & 1 & 0 \\\\ 0 & 0 & 1 & -2 & 1 & 1 \\end{array}\\right]$.',
+      '$R_3 + R_2 \\to R_2$ ve $-2R_3 + R_1 \\to R_1$: $\\left[\\begin{array}{ccc|ccc} 1 & 0 & 0 & 5 & -2 & -2 \\\\ 0 & 1 & 0 & -4 & 2 & 1 \\\\ 0 & 0 & 1 & -2 & 1 & 1 \\end{array}\\right]$.',
+    ],
+    answer: String.raw`$A^{-1} = \begin{bmatrix} 5 & -2 & -2 \\ -4 & 2 & 1 \\ -2 & 1 & 1 \end{bmatrix}$.`,
+  },
+  {
+    id: 'ch2-pr-06',
+    chapterId: 'ch2',
+    topicRef: '2.7 Ters Matris ile Çözüm',
+    difficulty: 'Temel',
+    prompt: String.raw`$$A = \begin{bmatrix} 1 & 0 & 2 \\ 2 & 1 & 3 \\ 0 & -1 & 2 \end{bmatrix}, \quad A^{-1} = \begin{bmatrix} 5 & -2 & -2 \\ -4 & 2 & 1 \\ -2 & 1 & 1 \end{bmatrix}$$ olduğuna göre $A\mathbf{x} = \begin{bmatrix} 3 \\ 5 \\ -1 \end{bmatrix}$ sistemini ters matris yöntemiyle çözünüz.`,
+    steps: [
+      '$\\mathbf{x} = A^{-1}\\mathbf{b} = \\begin{bmatrix} 5 & -2 & -2 \\\\ -4 & 2 & 1 \\\\ -2 & 1 & 1 \\end{bmatrix}\\begin{bmatrix} 3 \\\\ 5 \\\\ -1 \\end{bmatrix}$.',
+      '$x_1 = 15 - 10 + 2 = 7$, $x_2 = -12 + 10 - 1 = -3$, $x_3 = -6 + 5 - 1 = -2$.',
+      'Sağlama: $7 + 2(-2) = 3$, $14 - 3 - 6 = 5$, $3 - 4 = -1$.',
+    ],
+    answer: String.raw`$\mathbf{x} = (7, -3, -2)$.`,
+  },
+  {
+    id: 'ch2-pr-07',
+    chapterId: 'ch2',
+    topicRef: '2.8 LU Ayrışımı',
+    difficulty: 'İleri',
+    prompt: String.raw`$$L = \begin{bmatrix} 1 & 0 & 0 \\ -2 & 1 & 0 \\ 1 & 3 & 1 \end{bmatrix}, \quad U = \begin{bmatrix} 3 & -1 & 2 \\ 0 & 2 & 1 \\ 0 & 0 & -4 \end{bmatrix}$$ olarak verilen $A = LU$ ayrışımı için $A\mathbf{x} = \begin{bmatrix} 3 \\ -4 \\ 5 \end{bmatrix}$ sistemini iki aşamada çözünüz.`,
+    steps: [
+      'İleriye yerine koyma ($L\\mathbf{y} = \\mathbf{b}$): $y_1 = 3$; $-2(3) + y_2 = -4 \\Rightarrow y_2 = 2$; $3 + 3(2) + y_3 = 5 \\Rightarrow y_3 = -4$.',
+      'Geriye yerine koyma ($U\\mathbf{x} = \\mathbf{y}$): $-4x_3 = -4 \\Rightarrow x_3 = 1$.',
+      '$2x_2 + 1 = 2 \\Rightarrow x_2 = \\frac{1}{2}$.',
+      '$3x_1 - \\frac{1}{2} + 2(1) = 3 \\Rightarrow 3x_1 = \\frac{3}{2} \\Rightarrow x_1 = \\frac{1}{2}$.',
+    ],
+    answer: String.raw`$\mathbf{x} = \left(\frac{1}{2}, \frac{1}{2}, 1\right)$.`,
+  },
+];

@@ -1,0 +1,96 @@
+import type { PracticeQuestion } from '../../types/curriculum';
+
+export const CH01_PRACTICE: PracticeQuestion[] = [
+  {
+    id: 'ch1-pr-01',
+    chapterId: 'ch1',
+    topicRef: '1.1 Matrisler',
+    difficulty: 'Temel',
+    prompt: String.raw`$$A = \begin{bmatrix} 2k & 5 & -1 \\ 0 & k - 3 & 4 \\ 0 & 0 & -k + 7 \end{bmatrix}$$ matrisinin izi $\operatorname{iz}(A) = 14$ olduğuna göre $k$ değerini ve $A$’nın köşegen elemanlarını bulunuz.`,
+    steps: [
+      'İz, esas köşegen elemanlarının toplamıdır: $2k + (k - 3) + (-k + 7) = 14$.',
+      'Düzenlersek: $2k + 4 = 14 \\Rightarrow 2k = 10 \\Rightarrow k = 5$.',
+      'Köşegen elemanları: $a_{11} = 10$, $a_{22} = 2$, $a_{33} = 2$.',
+    ],
+    answer: '$k = 5$; köşegen elemanları $(10, 2, 2)$.',
+  },
+  {
+    id: 'ch1-pr-02',
+    chapterId: 'ch1',
+    topicRef: '1.2 Toplama ve Skaler Çarpım',
+    difficulty: 'Temel',
+    prompt: String.raw`$$A = \begin{bmatrix} 1 & -3 \\ 4 & 2 \end{bmatrix}, \quad B = \begin{bmatrix} -2 & 5 \\ 1 & 0 \end{bmatrix}$$ için $A - 2B + 3I_2$ matrisini hesaplayınız.`,
+    steps: [
+      '$-2B = \\begin{bmatrix} 4 & -10 \\\\ -2 & 0 \\end{bmatrix}$ ve $3I_2 = \\begin{bmatrix} 3 & 0 \\\\ 0 & 3 \\end{bmatrix}$.',
+      'Eleman bazlı toplarız: $\\begin{bmatrix} 1+4+3 & -3-10+0 \\\\ 4-2+0 & 2+0+3 \\end{bmatrix} = \\begin{bmatrix} 8 & -13 \\\\ 2 & 5 \\end{bmatrix}$.',
+    ],
+    answer: String.raw`$\begin{bmatrix} 8 & -13 \\ 2 & 5 \end{bmatrix}$.`,
+  },
+  {
+    id: 'ch1-pr-03',
+    chapterId: 'ch1',
+    topicRef: '1.3 Transpoz ve Simetri',
+    difficulty: 'Orta',
+    prompt: String.raw`$$C = \begin{bmatrix} 2 & -1 \\ 3 & 4 \end{bmatrix}$$ matrisi için $C + C^T$ matrisinin simetrik ve $C - C^T$ matrisinin ters simetrik olduğunu doğrudan hesaplayarak gösteriniz.`,
+    steps: [
+      '$C^T = \\begin{bmatrix} 2 & 3 \\\\ -1 & 4 \\end{bmatrix}$.',
+      '$C + C^T = \\begin{bmatrix} 4 & 2 \\\\ 2 & 8 \\end{bmatrix}$. Transpozu kendisine eşit olduğundan simetriktir.',
+      '$C - C^T = \\begin{bmatrix} 0 & -4 \\\\ 4 & 0 \\end{bmatrix}$. Transpozu $\\begin{bmatrix} 0 & 4 \\\\ -4 & 0 \\end{bmatrix} = -(C - C^T)$ olduğundan ters simetriktir.',
+    ],
+    answer: String.raw`$C+C^T = \begin{bmatrix} 4 & 2 \\ 2 & 8 \end{bmatrix}$ simetrik; $C-C^T = \begin{bmatrix} 0 & -4 \\ 4 & 0 \end{bmatrix}$ ters simetrik.`,
+  },
+  {
+    id: 'ch1-pr-04',
+    chapterId: 'ch1',
+    topicRef: '1.4 Matris Çarpımı',
+    difficulty: 'Orta',
+    prompt: String.raw`$$X = \begin{bmatrix} 1 & 2 & -1 \\ 3 & 0 & 2 \end{bmatrix}, \quad Y = \begin{bmatrix} 2 & 1 \\ -1 & 3 \\ 4 & 0 \end{bmatrix}$$ matrisleri için $XY$ çarpımını hesaplayınız. $YX$ çarpımının mertebesi kaçtır?`,
+    steps: [
+      '$X$ ($2 \\times 3$) ve $Y$ ($3 \\times 2$) olduğundan $XY$ çarpımı $2 \\times 2$ tipindedir.',
+      '$(XY)_{11} = 1(2)+2(-1)+(-1)(4) = -4$, $(XY)_{12} = 1(1)+2(3)+(-1)(0) = 7$.',
+      '$(XY)_{21} = 3(2)+0(-1)+2(4) = 14$, $(XY)_{22} = 3(1)+0(3)+2(0) = 3$.',
+      '$Y$ ($3 \\times 2$) ve $X$ ($2 \\times 3$) olduğundan $YX$ çarpımı tanımlıdır ve $3 \\times 3$ mertebedendir.',
+    ],
+    answer: String.raw`$XY = \begin{bmatrix} -4 & 7 \\ 14 & 3 \end{bmatrix}$; $YX$ mertebesi $3 \times 3$.`,
+  },
+  {
+    id: 'ch1-pr-05',
+    chapterId: 'ch1',
+    topicRef: '1.4 Ters Matris',
+    difficulty: 'Orta',
+    prompt: String.raw`$$A = \begin{bmatrix} 4 & 3 \\ 2 & 2 \end{bmatrix}, \quad B = \begin{bmatrix} 5 & 2 \\ 2 & 1 \end{bmatrix}$$ için $(AB)^{-1}$ matrisini $B^{-1}A^{-1}$ kuralıyla hesaplayınız.`,
+    steps: [
+      '$A^{-1} = \\frac{1}{8-6}\\begin{bmatrix} 2 & -3 \\\\ -2 & 4 \\end{bmatrix} = \\begin{bmatrix} 1 & -3/2 \\\\ -1 & 2 \\end{bmatrix}$.',
+      '$B^{-1} = \\frac{1}{5-4}\\begin{bmatrix} 1 & -2 \\\\ -2 & 5 \\end{bmatrix} = \\begin{bmatrix} 1 & -2 \\\\ -2 & 5 \\end{bmatrix}$.',
+      '$(AB)^{-1} = B^{-1}A^{-1} = \\begin{bmatrix} 1 & -2 \\\\ -2 & 5 \\end{bmatrix}\\begin{bmatrix} 1 & -3/2 \\\\ -1 & 2 \\end{bmatrix} = \\begin{bmatrix} 3 & -11/2 \\\\ -7 & 13 \\end{bmatrix}$.',
+    ],
+    answer: String.raw`$(AB)^{-1} = \begin{bmatrix} 3 & -11/2 \\ -7 & 13 \end{bmatrix}$.`,
+  },
+  {
+    id: 'ch1-pr-06',
+    chapterId: 'ch1',
+    topicRef: '1.5 Blok Matrisler',
+    difficulty: 'İleri',
+    prompt: String.raw`$$D = \begin{bmatrix} 3 & 0 & 0 \\ 0 & 1 & 2 \\ 0 & 0 & 4 \end{bmatrix}$$ matrisini $1\times 1$ ve $2\times 2$ blok köşegen formda yazarak $D^3$ matrisini bulunuz.`,
+    steps: [
+      '$D = \\begin{bmatrix} [3] & 0 \\\\ 0 & B \\end{bmatrix}$ biçimindedir; burada $B = \\begin{bmatrix} 1 & 2 \\\\ 0 & 4 \\end{bmatrix}$.',
+      'Blok köşegen matrisin kuvveti her bloğun ayrı ayrı kuvvetidir: $D^3 = \\begin{bmatrix} [27] & 0 \\\\ 0 & B^3 \\end{bmatrix}$.',
+      '$B^2 = \\begin{bmatrix} 1 & 10 \\\\ 0 & 16 \\end{bmatrix}$, $B^3 = B^2 B = \\begin{bmatrix} 1 & 42 \\\\ 0 & 64 \\end{bmatrix}$.',
+    ],
+    answer: String.raw`$D^3 = \begin{bmatrix} 27 & 0 & 0 \\ 0 & 1 & 42 \\ 0 & 0 & 64 \end{bmatrix}$.`,
+  },
+  {
+    id: 'ch1-pr-07',
+    chapterId: 'ch1',
+    topicRef: '1.6 Vektörler ve Birim Vektör',
+    difficulty: 'Temel',
+    prompt: String.raw`$\mathbf{w} = (-3, 4, 12)$ vektörüne **zıt yönde** olan ve uzunluğu $26$ olan $\mathbf{z}$ vektörünü bulunuz.`,
+    hint: 'Önce $\\mathbf{w}$’nin birim vektörünü bulun, ardından $-26$ ile çarpın.',
+    steps: [
+      '$\\|\\mathbf{w}\\| = \\sqrt{(-3)^2 + 4^2 + 12^2} = \\sqrt{9 + 16 + 144} = \\sqrt{169} = 13$.',
+      'Zıt yöndeki birim vektör: $-\\frac{1}{13}(-3, 4, 12) = \\left(\\frac{3}{13}, -\\frac{4}{13}, -\\frac{12}{13}\\right)$.',
+      'Uzunluğu $26$ yapmak için $26$ ile çarparız: $\\mathbf{z} = 2(3, -4, -12) = (6, -8, -24)$.',
+    ],
+    answer: String.raw`$\mathbf{z} = (6, -8, -24)$.`,
+  },
+];
