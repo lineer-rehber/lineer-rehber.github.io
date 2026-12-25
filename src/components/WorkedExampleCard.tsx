@@ -15,7 +15,8 @@ export function WorkedExampleCard({ example, index, lang }: WorkedExampleCardPro
     <article className="example-card">
       <div className="example-header">
         <h3 className="example-title">
-          <RichMath text={ui.examplePrefix(index + 1, example.title)} />
+          <span className="example-number">{ui.exampleLabel(index + 1)}</span>
+          <RichMath text={example.title} />
         </h3>
       </div>
 
@@ -34,7 +35,7 @@ export function WorkedExampleCard({ example, index, lang }: WorkedExampleCardPro
         </ol>
       </div>
 
-      <div className="final-answer-box">
+      <div className="final-answer-row">
         <span className="final-answer-label">{ui.resultLabel}</span>
         <RichMath text={example.finalAnswer} />
       </div>

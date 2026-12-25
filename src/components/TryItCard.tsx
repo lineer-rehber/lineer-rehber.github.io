@@ -89,7 +89,7 @@ export function TryItCard({
               </li>
             ))}
           </ol>
-          <div className="final-answer-box">
+          <div className="final-answer-row">
             <span className="final-answer-label">{ui.answerLabel}</span>
             <RichMath text={answer} />
           </div>

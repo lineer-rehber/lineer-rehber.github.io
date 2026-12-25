@@ -3,7 +3,7 @@ import type { Language, VideoResource } from '../types/curriculum';
 /**
  * MERKEZİ VİDEO KAYNAKLARI DOSYASI (src/data/videos.ts)
  * ---------------------------------------------------------------------------
- * Dovlet için hızlı düzenleme rehberi / Quick editing guide:
+ * Hızlı düzenleme rehberi / Quick editing guide:
  * 1. Yeni bir video eklemek için VIDEO_CATALOG nesnesine benzersiz anahtar ekle.
  * 2. Türkçe mod için TOPIC_VIDEO_KEYS_TR, İngilizce mod için TOPIC_VIDEO_KEYS_EN
  *    dizisine o anahtarı ekle veya çıkar.

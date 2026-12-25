@@ -1,23 +1,20 @@
-import { AlertCircle, BookOpen, CheckSquare, Lightbulb, Sparkles } from 'lucide-react';
-import type { CalloutKind, LessonBlock } from '../types/curriculum';
+import { getUI } from '../i18n/ui';
+import type { Language, LessonBlock, StudyBlockKind } from '../types/curriculum';
+import { MathDiagram } from './MathDiagram';
 import { MathFormula, RichMath } from './RichMath';
 
-function CalloutIcon({ kind }: { kind: CalloutKind }) {
-  switch (kind) {
-    case 'definition':
-      return <BookOpen size={17} aria-hidden="true" />;
-    case 'theorem':
-      return <Sparkles size={17} aria-hidden="true" />;
-    case 'property':
-      return <CheckSquare size={17} aria-hidden="true" />;
-    case 'correction':
-      return <AlertCircle size={17} aria-hidden="true" />;
-    case 'tip':
-      return <Lightbulb size={17} aria-hidden="true" />;
-  }
+function isFormalKind(kind: StudyBlockKind): boolean {
+  return kind === 'definition' || kind === 'theorem' || kind === 'rule';
 }
 
-export function LessonRenderer({ blocks }: { blocks: LessonBlock[] }) {
+interface LessonRendererProps {
+  blocks: LessonBlock[];
+  lang: Language;
+}
+
+export function LessonRenderer({ blocks, lang }: LessonRendererProps) {
+  const ui = getUI(lang);
+
   return (
     <div className="lesson-flow">
       {blocks.map((block, index) => {
@@ -64,11 +61,24 @@ export function LessonRenderer({ blocks }: { blocks: LessonBlock[] }) {
         }
 
         if (block.type === 'callout') {
+          const formal = isFormalKind(block.kind);
+          const kindClass =
+            block.kind === 'warning'
+              ? 'study-block-kind study-block-kind-warning'
+              : block.kind === 'note'
+                ? 'study-block-kind study-block-kind-note'
+                : 'study-block-kind';
+
           return (
-            <aside key={index} className={`callout callout-${block.kind}`}>
-              <div className="callout-title">
-                <CalloutIcon kind={block.kind} />
-                <RichMath text={block.title} />
+            <aside
+              key={index}
+              className={`study-block ${formal ? 'study-block-formal' : 'study-block-quiet'}`}
+            >
+              <div className="study-block-header">
+                <span className={kindClass}>{ui.studyBlockKind[block.kind]}</span>
+                <span className="study-block-title">
+                  <RichMath text={block.title} />
+                </span>
               </div>
               {block.body.map((line, i) => (
                 <p key={i}>
@@ -76,7 +86,7 @@ export function LessonRenderer({ blocks }: { blocks: LessonBlock[] }) {
                 </p>
               ))}
               {block.latex && (
-                <div className="callout-formula">
+                <div className="study-block-formula">
                   <MathFormula latex={block.latex} display />
                 </div>
               )}
@@ -115,6 +125,17 @@ export function LessonRenderer({ blocks }: { blocks: LessonBlock[] }) {
                 </div>
               )}
             </div>
+          );
+        }
+
+        if (block.type === 'diagram') {
+          return (
+            <MathDiagram
+              key={index}
+              diagramId={block.diagramId}
+              lang={lang}
+              caption={block.caption}
+            />
           );
         }
 

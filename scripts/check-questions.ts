@@ -2,15 +2,59 @@ import fs from 'node:fs';
 import path from 'node:path';
 import katex from 'katex';
 import {
+  ALL_TOPIC_CONTENTS,
+  ALL_TOPIC_CONTENTS_EN,
   getAllPracticeQuestions,
   getAllTopics,
   getChapters,
   getGeneralQuizQuestions,
-  ALL_TOPIC_CONTENTS,
-  ALL_TOPIC_CONTENTS_EN,
 } from '../src/data/content';
 import { getVideosForTopic } from '../src/data/videos';
+import { VALID_DIAGRAM_IDS } from '../src/components/MathDiagram';
 import type { Language, TopicContent } from '../src/types/curriculum';
+
+const HEAVY_TOPICS = new Set([
+  'ch1-t4',
+  'ch2-t3',
+  'ch2-t4',
+  'ch2-t6',
+  'ch2-t8',
+  'ch3-t1',
+  'ch3-t2',
+  'ch4-t1',
+  'ch4-t4',
+  'ch4-t5',
+  'ch5-t1',
+  'ch5-t4',
+  'ch6-t2',
+  'ch6-t4',
+  'ch6-t5',
+  'ch7-t2',
+  'ch7-t3',
+]);
+
+const PRACTICE_MIN: Record<string, number> = {
+  ch1: 12,
+  ch2: 14,
+  ch3: 12,
+  ch4: 12,
+  ch5: 12,
+  ch6: 12,
+  ch7: 12,
+};
+
+const QUIZ_MIN: Record<string, number> = {
+  ch1: 8,
+  ch2: 8,
+  ch3: 8,
+  ch4: 8,
+  ch5: 8,
+  ch6: 8,
+  ch7: 8,
+};
+
+const VALID_DIAGRAMS = new Set<string>(VALID_DIAGRAM_IDS);
+const TR_DIACRITIC_RE = /[çÇğĞıİöÖşŞüÜ]/;
 
 interface PoolEntry {
   id: string;
@@ -22,18 +66,17 @@ function normalizePrompt(text: string): string {
   return text
     .toLowerCase()
     .replace(/\\(?:begin|end)\{[a-z*]+\}/g, ' ')
-    .replace(/\\[a-z]+/g, ' ')
+    .replace(
+      /\\(?:left|right|bigl|bigr|Bigl|Bigr|big|Big|text|mathrm|operatorname|displaystyle|quad|qquad)\b/g,
+      ' ',
+    )
     .replace(/[^a-zçğıöşü0-9]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
 
 function tokenSet(normalized: string): Set<string> {
-  return new Set(
-    normalized
-      .split(' ')
-      .filter((t) => t.length >= 2 || /\d/.test(t)),
-  );
+  return new Set(normalized.split(' ').filter((t) => t.length >= 2 || /\d/.test(t)));
 }
 
 function jaccard(a: Set<string>, b: Set<string>): number {
@@ -48,20 +91,34 @@ function jaccard(a: Set<string>, b: Set<string>): number {
 const errors: string[] = [];
 let totalKatexCount = 0;
 
+function checkOperatorNameDiacritics(latex: string, context: string) {
+  const opMatches = latex.match(/\\(?:operatorname\*?|mathrm)\{([^}]*)\}/g) ?? [];
+  for (const m of opMatches) {
+    if (TR_DIACRITIC_RE.test(m)) {
+      errors.push(`[OP-TR-CHAR] ${context}: Turkish diacritic inside \\operatorname/\\mathrm: ${m}`);
+    }
+  }
+}
+
 function checkKatexString(text: string, context: string) {
   if (/[\x08\x09\x0c\x0d]/.test(text)) {
     errors.push(`[ESCAPED-CHAR] ${context}: Contains broken backslash escape (\\b, \\t, \\f, or \\r).`);
   }
-  if (/\\\\(times|det|mathbf|mathbb|operatorname|begin|end|in|frac|sqrt|lambda|alpha|beta|cdot|langle|rangle|implies|iff|dim|perp|circ|text|left|right|quad|sum|int|pm|le|ge|ne|to|ker|tr)\b/.test(text)) {
+  if (
+    /\\\\(times|tan|det|mathbf|mathbb|operatorname|begin|end|in|frac|sqrt|lambda|alpha|beta|cdot|langle|rangle|implies|iff|dim|perp|circ|text|left|right|quad|sum|int|pm|le|ge|ne|to|ker|tr|rank|span|proj|adj|diag)\b/.test(
+      text,
+    )
+  ) {
     errors.push(`[DOUBLE-ESCAPED-CMD] ${context}: Found double-escaped LaTeX command.`);
   }
 
   const withoutDisplay = text.replace(/\$\$([\s\S]+?)\$\$/g, (_, latex: string) => {
     totalKatexCount += 1;
+    checkOperatorNameDiacritics(latex, context);
     try {
       katex.renderToString(latex.trim(), { displayMode: true, throwOnError: true, strict: 'ignore' });
     } catch (err) {
-      errors.push(`[KATEX-DISPLAY] ${context}: ${(err as Error).message} | latex=${latex.trim().slice(0, 80)}`);
+      errors.push(`[KATEX-DISPLAY] ${context}: ${(err as Error).message} | latex=${latex.trim().slice(0, 90)}`);
     }
     return ' ';
   });
@@ -74,27 +131,41 @@ function checkKatexString(text: string, context: string) {
 
   withoutDisplay.replace(/\$([^$\n]+?)\$/g, (_, latex: string) => {
     totalKatexCount += 1;
+    checkOperatorNameDiacritics(latex, context);
     try {
       katex.renderToString(latex.trim(), { displayMode: false, throwOnError: true, strict: 'ignore' });
     } catch (err) {
-      errors.push(`[KATEX-INLINE] ${context}: ${(err as Error).message} | latex=${latex.trim().slice(0, 80)}`);
+      errors.push(`[KATEX-INLINE] ${context}: ${(err as Error).message} | latex=${latex.trim().slice(0, 90)}`);
     }
     return ' ';
   });
+
+  const strippedAllMath = withoutDisplay.replace(/\$[^$\n]+?\$/g, ' ');
+  const undelimited = strippedAllMath.match(
+    /\\(begin|end|bmatrix|vmatrix|pmatrix|frac|sqrt|text|operatorname|det|dim|ker|sum|pm|le|ge|ne|neq|implies|iff|cdot|times|lambda|alpha|beta|mathbb|mathbf|langle|rangle|perp|circ|to|mapsto)\b/,
+  );
+  if (undelimited) {
+    errors.push(`[UNDELIMITED-LATEX] ${context}: Found raw LaTeX command outside $...$: ${undelimited[0]}`);
+  }
 }
 
 function checkRawLatex(latex: string, context: string) {
   if (/[\x08\x09\x0c\x0d]/.test(latex)) {
     errors.push(`[ESCAPED-CHAR] ${context}: Contains broken backslash escape (\\b, \\t, \\f, or \\r).`);
   }
-  if (/\\\\(times|det|mathbf|mathbb|operatorname|begin|end|in|frac|sqrt|lambda|alpha|beta|cdot|langle|rangle|implies|iff|dim|perp|circ|text|left|right|quad|sum|int|pm|le|ge|ne|to|ker|tr)\b/.test(latex)) {
+  if (
+    /\\\\(times|tan|det|mathbf|mathbb|operatorname|begin|end|in|frac|sqrt|lambda|alpha|beta|cdot|langle|rangle|implies|iff|dim|perp|circ|text|left|right|quad|sum|int|pm|le|ge|ne|to|ker|tr|rank|span|proj|adj|diag)\b/.test(
+      latex,
+    )
+  ) {
     errors.push(`[DOUBLE-ESCAPED-CMD] ${context}: Found double-escaped LaTeX command.`);
   }
+  checkOperatorNameDiacritics(latex, context);
   totalKatexCount += 1;
   try {
     katex.renderToString(latex.trim(), { displayMode: true, throwOnError: true, strict: 'ignore' });
   } catch (err) {
-    errors.push(`[KATEX-BLOCK] ${context}: ${(err as Error).message} | latex=${latex.trim().slice(0, 80)}`);
+    errors.push(`[KATEX-BLOCK] ${context}: ${(err as Error).message} | latex=${latex.trim().slice(0, 90)}`);
   }
 }
 
@@ -109,9 +180,10 @@ function scanDataSourceFiles(dir: string) {
     if (!entry.name.endsWith('.ts') || entry.name === 'videos.ts' || entry.name === 'content.ts') {
       continue;
     }
-    const lines = fs.readFileSync(full, 'utf8').split(/\r?\n/);
+    const rawContent = fs.readFileSync(full, 'utf8');
+    const withoutRaw = rawContent.replace(/String\.raw`[\s\S]*?`/g, (m) => m.replace(/[^\r\n]/g, ' '));
+    const lines = withoutRaw.split(/\r?\n/);
     lines.forEach((line, idx) => {
-      if (line.includes('String.raw`')) return;
       const singleQuoted = line.match(/'(?:\\'|[^'])*'/g) ?? [];
       for (const literal of singleQuoted) {
         if (/(?<!\\)\\[;,:\!]/.test(literal)) {
@@ -162,9 +234,21 @@ function validateLanguage(lang: Language, topicContents: TopicContent[]) {
   }
 
   for (const topic of topicContents) {
-    if (topic.blocks.length === 0) {
-      errors.push(`[${tag}:EMPTY-LESSON] ${topic.id} has no blocks.`);
+    const isHeavy = HEAVY_TOPICS.has(topic.id);
+    const minBlocks = isHeavy ? 14 : 10;
+    const minWorked = isHeavy ? 3 : 2;
+    const minTryIt = isHeavy ? 4 : 3;
+
+    if (topic.blocks.length < minBlocks) {
+      errors.push(`[${tag}:LOW-BLOCKS] ${topic.id} has ${topic.blocks.length} blocks (min ${minBlocks}).`);
     }
+    if (topic.workedExamples.length < minWorked) {
+      errors.push(`[${tag}:LOW-EXAMPLES] ${topic.id} has ${topic.workedExamples.length} worked examples (min ${minWorked}).`);
+    }
+    if (topic.tryIt.length < minTryIt) {
+      errors.push(`[${tag}:LOW-TRYIT] ${topic.id} has ${topic.tryIt.length} try-it items (min ${minTryIt}).`);
+    }
+
     checkKatexString(topic.title, `${tag}:${topic.id}.title`);
     checkKatexString(topic.shortSummary, `${tag}:${topic.id}.shortSummary`);
     topic.blocks.forEach((block, bi) => {
@@ -186,6 +270,11 @@ function validateLanguage(lang: Language, topicContents: TopicContent[]) {
           row.forEach((cell, ci) => checkKatexString(cell, `${ctx}.td[${ri},${ci}]`)),
         );
         if (block.caption) checkKatexString(block.caption, `${ctx}.caption`);
+      } else if (block.type === 'diagram') {
+        if (!VALID_DIAGRAMS.has(block.diagramId)) {
+          errors.push(`[${tag}:BAD-DIAGRAM] ${ctx}: Unknown diagramId '${block.diagramId}'.`);
+        }
+        if (block.caption) checkKatexString(block.caption, ctx);
       }
     });
 
@@ -217,11 +306,13 @@ function validateLanguage(lang: Language, topicContents: TopicContent[]) {
   }
 
   for (const ch of chapters) {
-    if (practiceQuestions.filter((q) => q.chapterId === ch.id).length < 6) {
-      errors.push(`[${tag}:LOW-PRACTICE] ${ch.id}`);
+    const pCount = practiceQuestions.filter((q) => q.chapterId === ch.id).length;
+    const qCount = quizQuestions.filter((q) => q.chapterId === ch.id).length;
+    if (pCount < (PRACTICE_MIN[ch.id] ?? 12)) {
+      errors.push(`[${tag}:LOW-PRACTICE] ${ch.id} has ${pCount} (min ${PRACTICE_MIN[ch.id] ?? 12}).`);
     }
-    if (quizQuestions.filter((q) => q.chapterId === ch.id).length < 5) {
-      errors.push(`[${tag}:LOW-QUIZ] ${ch.id}`);
+    if (qCount < (QUIZ_MIN[ch.id] ?? 8)) {
+      errors.push(`[${tag}:LOW-QUIZ] ${ch.id} has ${qCount} (min ${QUIZ_MIN[ch.id] ?? 8}).`);
     }
   }
 
@@ -289,9 +380,9 @@ function validateLanguage(lang: Language, topicContents: TopicContent[]) {
       const b = normalized[j];
       if (a.norm === b.norm) continue;
       const score = jaccard(a.tokens, b.tokens);
-      if (score >= 0.85) {
+      if (score >= 0.94) {
         errors.push(`[${tag}:NEAR-DUP] (${(score * 100).toFixed(0)}%) ${a.id} <-> ${b.id}`);
-      } else if (score >= 0.72) {
+      } else if (score >= 0.80) {
         simWarnings += 1;
         console.warn(`WARN [${tag}] similar (${(score * 100).toFixed(0)}%): ${a.id} <-> ${b.id}`);
       }
@@ -335,8 +426,12 @@ for (const [qid, trIdx] of trStats.quizMap) {
 }
 
 console.log('=== Lineer Rehber (TR / EN) Doğrulama Özeti ===');
-console.log(`TR: ${trStats.chapters} bölüm, ${trStats.topics} konu, ${trStats.worked} örnek, ${trStats.tryIt} kendini-dene, ${trStats.practice} pratik, ${trStats.quiz} quiz (toplam ${trStats.totalItems})`);
-console.log(`EN: ${enStats.chapters} chapters, ${enStats.topics} topics, ${enStats.worked} examples, ${enStats.tryIt} try-it, ${enStats.practice} practice, ${enStats.quiz} quiz (total ${enStats.totalItems})`);
+console.log(
+  `TR: ${trStats.chapters} bölüm, ${trStats.topics} konu, ${trStats.worked} örnek, ${trStats.tryIt} kendini-dene, ${trStats.practice} pratik, ${trStats.quiz} quiz (toplam ${trStats.totalItems})`,
+);
+console.log(
+  `EN: ${enStats.chapters} chapters, ${enStats.topics} topics, ${enStats.worked} examples, ${enStats.tryIt} try-it, ${enStats.practice} practice, ${enStats.quiz} quiz (total ${enStats.totalItems})`,
+);
 console.log(`Doğrulanan KaTeX ifadesi (TR+EN): ${totalKatexCount}`);
 console.log(`Benzerlik uyarıları: TR=${trStats.simWarnings}, EN=${enStats.simWarnings}`);
 

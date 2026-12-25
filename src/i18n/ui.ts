@@ -1,4 +1,4 @@
-import type { Difficulty, Language } from '../types/curriculum';
+import type { Difficulty, Language, StudyBlockKind } from '../types/curriculum';
 
 export interface UIStrings {
   brandName: string;
@@ -51,7 +51,7 @@ export interface UIStrings {
   sectionExamples: string;
   sectionTryIt: string;
   sectionVideos: string;
-  examplePrefix: (n: number, title: string) => string;
+  exampleLabel: (n: number) => string;
   solutionStepsHeading: string;
   resultLabel: string;
   answerLabel: string;
@@ -73,6 +73,9 @@ export interface UIStrings {
   chapterEnd: string;
   chapterPracticeFullTitle: (chNum: number) => string;
   topicNavAria: string;
+
+  // Study block labels
+  studyBlockKind: Record<StudyBlockKind, string>;
 
   // Practice page
   practiceBreadcrumbChapter: (chNum: number) => string;
@@ -133,24 +136,26 @@ const TR: UIStrings = {
   progressBarAria: 'Konu tamamlama oranı',
   chapterPracticeLink: 'Bölüm Sonu Pratik Soruları',
   generalQuizTitle: 'Genel Tekrar Testleri',
-  footerAuthor: 'Lineer Rehber · Dovlet Mommadov tarafından hazırlandı',
+  footerAuthor: 'Lineer Rehber',
   footerInspiration: 'Prof. Dr. Nurettin Doğan hocamızın ders notlarından esinlenildi.',
   footerStorage:
     'İlerleme verileriniz yalnızca kendi cihazınızın hafızasında saklanır; dışarıya hiçbir bilgi aktarımı yapılmamaktadır.',
 
   homeTitle: 'Lineer Rehber',
   homeSubtitle:
-    'Lineer Cebir dersindeki yedi bölümün tamamını sade, düzenli ve reklamsız bir akışta çalışabileceğin etkileşimli ders defteri. Hiçbir tanım, teorem veya aksiyom atlanmadı; her konuda özgün çözümlü örnekler, kendini-dene soruları ve doğrulanmış video bağlantıları yer alıyor.',
+    'Lineer Cebir dersindeki yedi bölümün tamamını nedenleriyle, adım adım ispat ve türetmelerle, geometrik SVG çizimlerle anlatan çift dilli çalışma defteri. Her konuda en az 2 çözümlü örnek, en az 3 kendini dene sorusu, bölüm sonu pratik soruları ve doğrulanmış video bağlantıları bulunur.',
   continueBtn: 'Kaldığın Yerden Devam Et',
   startBtn: '1.1 Matrisler ile Başla',
   resetProgressBtn: 'İlerlemeyi Sıfırla',
-  resetProgressConfirm: 'Kaydedilmiş tüm ilerleme, çözülen sorular ve quiz cevapları silinecek. Emin misiniz?',
+  resetProgressConfirm:
+    'Kaydedilmiş tüm ilerleme, çözülen sorular ve quiz cevapları silinecek. Emin misiniz?',
   statCompletedTopics: 'Tamamlanan konu',
   statSolvedExercises: 'Çözülen kendini-dene',
   statPracticeQuestions: 'Çözülen bölüm pratiği',
   statQuizQuestions: 'Genel tekrar sorusu',
   notFoundTitle: 'Sayfa bulunamadı',
-  notFoundDesc: 'Aradığınız sayfa mevcut değil. Ana sayfaya dönebilir veya sağdaki menüden bir konu seçebilirsiniz.',
+  notFoundDesc:
+    'Aradığınız sayfa mevcut değil. Ana sayfaya dönebilir veya sağdaki menüden bir konu seçebilirsiniz.',
   syllabusHeading: 'Yedi Bölümlük Müfredat',
   chapterTopicsCount: (done, total) => `${done}/${total} konu`,
   chapterPracticeChip: (chNum) => `Bölüm ${chNum} Pratik Soruları →`,
@@ -164,9 +169,9 @@ const TR: UIStrings = {
   sourcePagesPrefix: 'Kaynak karşılığı:',
   sectionLesson: 'Konu Anlatımı',
   sectionExamples: 'Çözümlü Örnekler',
-  sectionTryIt: 'Örnek Soru / Kendini Dene',
+  sectionTryIt: 'Kendini Dene',
   sectionVideos: 'Video ile Çalış',
-  examplePrefix: (n, title) => `Örnek ${n}: ${title}`,
+  exampleLabel: (n) => `Örnek ${n}`,
   solutionStepsHeading: 'Çözüm adımları:',
   resultLabel: 'Sonuç:',
   answerLabel: 'Cevap:',
@@ -189,6 +194,14 @@ const TR: UIStrings = {
   chapterEnd: 'Bölüm Sonu',
   chapterPracticeFullTitle: (chNum) => `Bölüm ${chNum} Pratik Soruları`,
   topicNavAria: 'Konu geçişleri',
+
+  studyBlockKind: {
+    definition: 'Tanım',
+    theorem: 'Teorem',
+    rule: 'Kural',
+    note: 'Not',
+    warning: 'Dikkat',
+  },
 
   practiceBreadcrumbChapter: (chNum) => `Bölüm ${chNum}`,
   practiceBreadcrumbTitle: 'Pratik Soruları',
@@ -258,24 +271,26 @@ const EN: UIStrings = {
   progressBarAria: 'Topic completion rate',
   chapterPracticeLink: 'Chapter Practice Questions',
   generalQuizTitle: 'General Review Quizzes',
-  footerAuthor: 'Linear Guide (Lineer Rehber) · Created by Dovlet Mommadov',
+  footerAuthor: 'Linear Guide (Lineer Rehber)',
   footerInspiration: 'Inspired by the lecture notes of Prof. Dr. Nurettin Doğan.',
   footerStorage:
     'Your progress is stored only in your device’s local memory; no data is transmitted externally.',
 
   homeTitle: 'Linear Guide',
   homeSubtitle:
-    'An interactive, clean, and ad-free Linear Algebra study notebook covering all seven chapters in one continuous sequence. Every definition, theorem, and axiom is included alongside original worked examples, self-check exercises, and verified video resources.',
+    'A bilingual study notebook covering all seven chapters of Linear Algebra with unhurried intuition-first explanations, derivations, geometric SVG diagrams, at least 2 worked examples and 3 try-it exercises per topic, chapter practice sets, and verified video lectures.',
   continueBtn: 'Continue Where You Left Off',
   startBtn: 'Start with 1.1 Matrices',
   resetProgressBtn: 'Reset Progress',
-  resetProgressConfirm: 'All saved progress, solved exercises, and quiz answers will be cleared. Are you sure?',
+  resetProgressConfirm:
+    'All saved progress, solved exercises, and quiz answers will be cleared. Are you sure?',
   statCompletedTopics: 'Topics completed',
   statSolvedExercises: 'Try-it solved',
   statPracticeQuestions: 'Practice solved',
   statQuizQuestions: 'Review quiz answered',
   notFoundTitle: 'Page not found',
-  notFoundDesc: 'The page you requested does not exist. You can return home or pick a topic from the right-hand menu.',
+  notFoundDesc:
+    'The page you requested does not exist. You can return home or pick a topic from the right-hand menu.',
   syllabusHeading: 'Seven-Chapter Curriculum',
   chapterTopicsCount: (done, total) => `${done}/${total} topics`,
   chapterPracticeChip: (chNum) => `Chapter ${chNum} Practice →`,
@@ -289,9 +304,9 @@ const EN: UIStrings = {
   sourcePagesPrefix: 'Source reference:',
   sectionLesson: 'Lesson Notes',
   sectionExamples: 'Worked Examples',
-  sectionTryIt: 'Practice / Try It Yourself',
+  sectionTryIt: 'Try It Yourself',
   sectionVideos: 'Learn with Videos',
-  examplePrefix: (n, title) => `Example ${n}: ${title}`,
+  exampleLabel: (n) => `Example ${n}`,
   solutionStepsHeading: 'Solution steps:',
   resultLabel: 'Result:',
   answerLabel: 'Answer:',
@@ -314,6 +329,14 @@ const EN: UIStrings = {
   chapterEnd: 'End of Chapter',
   chapterPracticeFullTitle: (chNum) => `Chapter ${chNum} Practice Questions`,
   topicNavAria: 'Topic navigation',
+
+  studyBlockKind: {
+    definition: 'Definition',
+    theorem: 'Theorem',
+    rule: 'Rule',
+    note: 'Remark',
+    warning: 'Caution',
+  },
 
   practiceBreadcrumbChapter: (chNum) => `Chapter ${chNum}`,
   practiceBreadcrumbTitle: 'Practice Questions',

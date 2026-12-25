@@ -121,7 +121,9 @@ export function TopicPage({
           <BookOpen size={20} aria-hidden="true" style={{ color: 'var(--primary)' }} />
           <span>{ui.sectionLesson}</span>
         </h2>
-        <LessonRenderer blocks={topic.blocks} />
+        <div className="lesson-sheet">
+          <LessonRenderer blocks={topic.blocks} lang={lang} />
+        </div>
       </section>
 
       <section className="topic-section" aria-labelledby="heading-examples">

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import type { Theme } from '../hooks/useTheme';
 import { getUI } from '../i18n/ui';
 import type { Language } from '../types/curriculum';
+import { BrandLogo } from './BrandLogo';
 
 interface TopBarProps {
   theme: Theme;
@@ -30,9 +31,7 @@ export function TopBar({
   return (
     <header className="topbar">
       <Link to="/" className="topbar-brand" aria-label={ui.brandAriaLabel}>
-        <span className="brand-mark" aria-hidden="true">
-          A
-        </span>
+        <BrandLogo className="brand-logo-svg" />
         <span className="brand-name">{ui.brandName}</span>
       </Link>
 
